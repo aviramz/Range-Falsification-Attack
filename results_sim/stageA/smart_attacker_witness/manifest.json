@@ -1,0 +1,51 @@
+{
+  "sweep_name": "smart_attacker_witness",
+  "param_names": [
+    "ATTACK_SOPHISTICATION",
+    "LAYER3_USE_WITNESS"
+  ],
+  "base_attack_profile": "ramp",
+  "base_profile_rationale": "ramp evades Layer 1's CUSUM (see sweep_attack_profile()), which isolates Layer 3/witness as the layer actually responsible for catching this attack -- on the usual staircase default, Layers 1/2 already catch it regardless and mask the witness check's effect entirely (measured, not assumed -- see this function's docstring).",
+  "metric_plotted": "victim_coverage (not overall coverage -- bystanders never touch Layer 3, so including them would dilute the effect this sweep exists to isolate)",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "seeds_per_point": 20,
+  "git_commit": "9ce02fe",
+  "generated_at": "2026-10-26T18:24:16",
+  "elapsed_seconds": -585.3,
+  "demonstration_scale": false,
+  "cycles": 250,
+  "attack_onset_cycle": 60,
+  "dt_s": 0.15,
+  "uncommitted_py_diff_sha256": null,
+  "python": "3.13.17",
+  "numpy": "2.5.4",
+  "paper_mode": false,
+  "stageA_switches": {
+    "LAYER3_ALL_PAIRS": true,
+    "EVIDENCE_AGG_MODE": "attributed",
+    "WITNESS_RESIDUAL_K": 0.7,
+    "WITNESS_RESIDUAL_H": 4.0
+  },
+  "latency_definition": "*_latency_cycles = declaration cycle - ATTACK_ONSET_CYCLE; *_detect_time_s fields keep the snapshot definition (absolute cycle * DT)"
+}

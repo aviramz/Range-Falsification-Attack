@@ -1,0 +1,15 @@
+=== Sweep: smart_attacker_witness (ATTACK_SOPHISTICATION x LAYER3_USE_WITNESS) ===
+
+Base ATTACK_PROFILE: ramp (see manifest.json's base_profile_rationale -- staircase masks this entire effect)
+Metric: victim_coverage, not overall coverage (bystanders never touch Layer 3)
+Seeds per point: 20 
+Git commit: 9ce02fe
+
+| sophistication | witness | victim_coverage (mean +/- CI) | false positives (mean) |
+|---|---|---|---|
+| naive | OFF | 1.00 +/- 0.00 | 4.0 |
+| naive | ON | 1.00 +/- 0.00 | 4.0 |
+| smart | OFF | 0.45 +/- 0.14 | 4.0 |
+| smart | ON | 1.00 +/- 0.00 | 4.0 |
+
+Finding (on ramp profile, victim_coverage): naive-attacker coverage is 1.00 (witness off) vs. 1.00 (witness on) -- similar, as expected (naive attacks do not need the witness check to be caught). Smart-attacker coverage is 0.45 (witness off) vs. 1.00 (witness on) -- the witness check recovers substantial coverage against the smart attacker, evidence the countermeasure targets the gap it was designed for.

@@ -1,0 +1,20 @@
+=== Sweep: fictitious_point (HEARING_RANGE_M x USE_WITNESS_RESIDUAL_GATE) ===
+
+Base overrides: {'ATTACK_PROFILE': 'fictitious_point', 'ATTACK_SOPHISTICATION': 'smart'}
+Seeds per point: 10 (DEMONSTRATION SCALE -- increase for paper numbers)
+Git commit: 9ce02fe
+
+| HEARING_RANGE_M | gate | coverage | FP (mean) | max L2 delta(attacker) | witness-residual flag rate |
+|---|---|---|---|---|---|
+| 6.0 | OFF | 0.56 +/- 0.04 | 0.8 | nan | 0% |
+| 6.0 | ON | 0.80 +/- 0.05 | 0.8 | nan | 100% |
+| 9.0 | OFF | 0.56 +/- 0.04 | 0.8 | 0.0222 | 0% |
+| 9.0 | ON | 0.80 +/- 0.05 | 0.8 | 0.0222 | 100% |
+| 12.0 | OFF | 0.56 +/- 0.04 | 0.9 | 0.0288 | 0% |
+| 12.0 | ON | 0.80 +/- 0.05 | 0.9 | 0.0288 | 100% |
+| 18.0 | OFF | 0.57 +/- 0.05 | 1.0 | 0.0438 | 0% |
+| 18.0 | ON | 0.80 +/- 0.05 | 1.0 | 0.0438 | 100% |
+| 25.0 | OFF | 0.58 +/- 0.04 | 1.1 | 0.0470 | 0% |
+| 25.0 | ON | 0.80 +/- 0.05 | 1.1 | 0.0470 | 100% |
+
+Finding: with the witness-residual gate OFF, Layer 2's raw evidence against the attacker never exceeds 0.0470 across the connectivity levels where it was measurable (EVIDENCE_DELTA_CAP=0.5) -- consistent with the paper's Sec. 6.2 argued blind spot: Layer 2 provides essentially no evidence against this construction regardless of connectivity. Coverage with the gate off ranges 0.56-0.58; with the gate on, 0.80-0.80. The gate recovers substantial coverage, evidence the proposed mitigation closes the gap it targets.

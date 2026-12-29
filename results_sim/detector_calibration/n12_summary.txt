@@ -1,0 +1,12 @@
+
+##### results_sim/detector_calibration/n12.json: train ['n12_none_seed1', 'n12_none_seed2'], test seeds [3], FP-free 0/36
+chosen: {}
+  -- published
+     n12_delay_stair        cov 0.79 first det med 1.1 s [0.801-1.901] pre-onset 7 FP before 1st correct 139 total FP 321 | det before break 0/0
+     n12_fict_ramp          cov 0.73 first det med 0.4 s [0.251-0.389] pre-onset 7 FP before 1st correct 125 total FP 308 | det before break 0/0
+     n12_final_stair        cov 0.79 first det med 1.6 s [0.801-1.901] pre-onset 7 FP before 1st correct 143 total FP 328 | det before break 1/1
+     n12_none               held-out no-attack runs 1: false declarations 115 (honest pairs 104/20, nominal attacker 11)
+     n12_report_ramp        cov 0.79 first det med 0.3 s [0.251-0.251] pre-onset 7 FP before 1st correct 125 total FP 322 | det before break 0/0
+     n12_report_ramp SMART  cov 0.79 first det med 3.4 s [0.801-4.376] pre-onset 7 FP before 1st correct 154 total FP 322 | det before break 0/0
+     n12_report_stair       cov 0.79 first det med 1.1 s [0.801-1.076] pre-onset 7 FP before 1st correct 135 total FP 323 | det before break 0/0
+     n12_report_stair SMART cov 0.79 first det med 1.2 s [0.801-1.901] pre-onset 7 FP before 1st correct 141 total FP 323 | det before break 0/0

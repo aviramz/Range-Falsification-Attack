@@ -1,0 +1,17 @@
+10 3 sparse 7.0 cov 0.389±0.025 vcov 1.000±0.000 bcov 0.083±0.037 fprate 0.025±0.009 fp 1.8 prec 66%
+10 3 medium 9.9 cov 0.644±0.051 vcov 1.000±0.000 bcov 0.467±0.077 fprate 0.115±0.019 fp 8.3 prec 41%
+10 3 dense 21.5 cov 1.000±0.000 vcov 1.000±0.000 bcov 1.000±0.000 fprate 0.342±0.115 fp 24.6 prec 27%
+20 3 sparse 9.4 cov 0.324±0.023 vcov 1.000±0.000 bcov 0.197±0.027 fprate 0.029±0.004 fp 9.8 prec 39%
+20 3 medium 14.0 cov 0.658±0.036 vcov 1.000±0.000 bcov 0.594±0.043 fprate 0.085±0.005 fp 28.9 prec 30%
+20 3 dense 30.8 cov 1.000±0.000 vcov 1.000±0.000 bcov 1.000±0.000 fprate 0.179±0.025 fp 61.4 prec 24%
+20 6 sparse 9.4 cov 0.545±0.020 vcov 1.000±0.000 bcov 0.335±0.030 fprate 0.051±0.005 fp 17.5 prec 37%
+20 6 medium 14.0 cov 0.826±0.020 vcov 1.000±0.000 bcov 0.746±0.029 fprate 0.126±0.007 fp 43.1 prec 27%
+20 6 dense 30.8 cov 1.000±0.000 vcov 1.000±0.000 bcov 1.000±0.000 fprate 0.295±0.021 fp 100.8 prec 16%
+(10, 3, 'sparse') (20, 3, 'sparse') cov -0.065 ± 0.034
+(10, 3, 'sparse') (20, 6, 'sparse') cov 0.156 ± 0.032
+(10, 3, 'sparse') (20, 3, 'sparse') bcov 0.114 ± 0.046
+(10, 3, 'sparse') (20, 6, 'sparse') bcov 0.251 ± 0.048
+(10, 3, 'medium') (20, 3, 'medium') cov 0.013 ± 0.063
+(10, 3, 'medium') (20, 6, 'medium') cov 0.182 ± 0.055
+(10, 3, 'medium') (20, 3, 'medium') bcov 0.127 ± 0.088
+(10, 3, 'medium') (20, 6, 'medium') bcov 0.279 ± 0.082

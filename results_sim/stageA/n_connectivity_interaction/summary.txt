@@ -1,0 +1,21 @@
+=== Sweep: n_connectivity_interaction (N x connectivity) ===
+
+Seeds per point: 20 
+Git commit: 9ce02fe
+
+Calibrated HEARING_RANGE_M per (N, level):
+  N=4, sparse: 5.9m
+  N=4, medium: 6.5m
+  N=4, dense: 21.5m
+  N=10, sparse: 7.0m
+  N=10, medium: 9.9m
+  N=10, dense: 21.5m
+  N=20, sparse: 9.4m
+  N=20, medium: 14.0m
+  N=20, dense: 30.8m
+
+| N | sparse coverage (mean +/- CI) | medium coverage (mean +/- CI) | dense coverage (mean +/- CI) |
+|---|---|---|---|
+| 4 | 1.00 +/- 0.00 | 1.00 +/- 0.00 | 1.00 +/- 0.00 |
+| 10 | 0.39 +/- 0.02 | 0.64 +/- 0.05 | 1.00 +/- 0.00 |
+| 20 | 0.32 +/- 0.02 | 0.66 +/- 0.04 | 1.00 +/- 0.00 |

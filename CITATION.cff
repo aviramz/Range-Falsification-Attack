@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Distributed Detection and Conditional Attribution of Range-Falsification Attacks in GNSS-Denied UWB Drone Swarms"
+type: software
+license: MIT
+authors:
+  - family-names: Zilberman
+    given-names: Aviram
+    affiliation: The Jerusalem College of Technology
+  - family-names: Schweitzer
+    given-names: Nadav
+    affiliation: The Jerusalem College of Technology

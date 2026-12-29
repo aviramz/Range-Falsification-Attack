@@ -1,0 +1,43 @@
+{
+  "sweep_name": "fictitious_point",
+  "param_names": [
+    "HEARING_RANGE_M",
+    "USE_WITNESS_RESIDUAL_GATE"
+  ],
+  "base_overrides": {
+    "ATTACK_PROFILE": "fictitious_point",
+    "ATTACK_SOPHISTICATION": "smart"
+  },
+  "rationale": "Tests the paper's Sec. 6.2 argued Layer-2 blind spot (self-consistent fictitious-point falsification) and Sec. 6.3.1's proposed mitigation (sequential witness-residual accumulator) directly, across connectivity levels since both Layer 2's local-matrix size and witness availability are connectivity-dependent.",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "seeds_per_point": 10,
+  "git_commit": "9ce02fe",
+  "generated_at": "2026-10-26T18:28:21",
+  "elapsed_seconds": 244.7,
+  "demonstration_scale": true,
+  "cycles": 250,
+  "attack_onset_cycle": 60,
+  "dt_s": 0.15,
+  "uncommitted_py_diff_sha256": null,
+  "python": "3.13.17",
+  "numpy": "2.5.4",
+  "paper_mode": false,
+  "stageA_switches": {
+    "LAYER3_ALL_PAIRS": true,
+    "EVIDENCE_AGG_MODE": "attributed",
+    "WITNESS_RESIDUAL_K": 0.7,
+    "WITNESS_RESIDUAL_H": 4.0
+  },
+  "latency_definition": "*_latency_cycles = declaration cycle - ATTACK_ONSET_CYCLE; *_detect_time_s fields keep the snapshot definition (absolute cycle * DT)"
+}

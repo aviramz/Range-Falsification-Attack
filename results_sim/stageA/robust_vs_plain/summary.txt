@@ -1,0 +1,12 @@
+=== Sweep: robust_vs_plain (LAYER2_MODE) ===
+
+Fixed parameters: N=15, victims=3, hearing_range=12.0m, profile=staircase, all other defaults
+Seeds per point: 20 
+Git commit: 9ce02fe
+
+| LAYER2_MODE | coverage (mean +/- 95% CI) | mean_detect_time_s | false positives (mean) |
+|---|---|---|---|
+| plain | 0.70 +/- 0.03 | 21.67 | 36.0 |
+| robust | 0.67 +/- 0.03 | 22.47 | 18.6 |
+
+Finding: coverage ranges from 0.67 (at LAYER2_MODE=robust) to 0.70 (at LAYER2_MODE=plain) across the swept range. False positives were observed in 2/2 configurations tested.

@@ -1,0 +1,29 @@
+=== Sweep: attack_profile (ATTACK_PROFILE) ===
+
+Fixed parameters: N=15, victims=3, hearing_range=12.0m ('none' is a no-attack control condition for false-positive rate). Plotting BYSTANDER-only coverage/time: victims get near-instant Layer-3 detection regardless of profile shape, which would otherwise mask the profile-dependent effect this sweep exists to show (bystanders have no direct falsified link, so only Layers 1/2 -- which ARE shape-sensitive -- can catch anything for them).
+Seeds per point: 10 (DEMONSTRATION SCALE -- increase for paper numbers)
+Git commit: 9ce02fe
+
+| ATTACK_PROFILE | bystander_coverage (mean +/- 95% CI) | mean_bystander_detect_time_s | false positives (mean) |
+|---|---|---|---|
+| none | 0.00 +/- 0.00 | n/a | 1.1 |
+| constant | 0.62 +/- 0.04 | 26.25 | 18.2 |
+| staircase | 0.59 +/- 0.03 | 28.13 | 17.0 |
+| ramp | 0.30 +/- 0.08 | 33.05 | 4.0 |
+| oscillating | 0.50 +/- 0.06 | 29.86 | 9.0 |
+| intermittent | 0.52 +/- 0.05 | 32.32 | 11.1 |
+
+Finding: bystander_coverage ranges from 0.00 (at ATTACK_PROFILE=none) to 0.62 (at ATTACK_PROFILE=constant) across the swept range. False positives were observed in 6/6 configurations tested.
+
+Layer 1 ISOLATED diagnostic (did the victim's own NIS/CUSUM gate ever fire, independent of whether Layer 2/3 also caught the attack):
+
+| profile | NIS ever fired | CUSUM ever fired |
+|---|---|---|
+| none | 30% of seeds | 0% of seeds |
+| constant | 100% of seeds | 100% of seeds |
+| staircase | 100% of seeds | 100% of seeds |
+| ramp | 40% of seeds | 0% of seeds |
+| oscillating | 100% of seeds | 100% of seeds |
+| intermittent | 100% of seeds | 100% of seeds |
+
+Observed (not assumed): CUSUM fired in 0% of 'ramp' seeds vs. 100% for the other real profiles combined. Earlier, isolated testing (see git history / README) verified a smooth ramp CAN be fully absorbed by the constant-velocity EKF's velocity state with zero detection; whether that happens HERE depends on the ramp rate (ATTACK_RAMP_CYCLES) relative to the EKF's own responsiveness (PROCESS_NOISE_Q) -- a slow-enough ramp is not guaranteed to evade detection at every parameter setting, and this table reports the actual rate at the specific setting tested rather than assuming the extreme case.

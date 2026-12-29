@@ -19,3 +19,6 @@ outputs/**/*.mp4
 
 # Local virtual environment
 venv/
+
+# review_analysis flight recordings (large, regeneratable)
+review_analysis/rec/

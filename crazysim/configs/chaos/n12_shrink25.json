@@ -1,0 +1,26 @@
+{
+ "attack": {
+  "attacker": 1,
+  "onset_s": 25.0,
+  "modes": [
+   "report",
+   "final_stamp"
+  ],
+  "victims": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "profile": "ramp",
+  "max_m": -2.5,
+  "ramp_s": 6.0
+ }
+}

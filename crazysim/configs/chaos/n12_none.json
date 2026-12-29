@@ -1,0 +1,8 @@
+{
+ "attack": {
+  "attacker": 1,
+  "onset_s": 25.0,
+  "modes": [],
+  "victims": []
+ }
+}

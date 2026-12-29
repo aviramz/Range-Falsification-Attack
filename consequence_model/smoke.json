@@ -1,0 +1,5 @@
+[{"label": "none", "structure": "ring:6", "seed": 1, "duration_s": 45, "attack": {"attacker": 1, "victims": [], "onset_s": 20}},
+ {"label": "resp_stair_1.5", "structure": "ring:6", "seed": 1, "duration_s": 45,
+  "attack": {"attacker": 1, "victims": [0, 4], "roles": ["responder"], "profile": "staircase", "onset_s": 20, "step_m": 0.3, "step_every_s": 1.0, "max_m": 1.5}},
+ {"label": "fict_ramp_1.5", "structure": "ring:6", "seed": 1, "duration_s": 45,
+  "attack": {"attacker": 1, "victims": [], "profile": "fictitious_point", "onset_s": 20, "max_m": 1.5, "ramp_s": 20}}]

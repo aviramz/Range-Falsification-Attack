@@ -1,0 +1,19 @@
+=== Sweep: n_drones (N) ===
+
+Fixed parameters: victims=3, hearing_range=12.0m, profile=staircase
+Seeds per point: 10 (DEMONSTRATION SCALE -- increase for paper numbers)
+Git commit: 9ce02fe
+
+| N | coverage (mean +/- 95% CI) | mean_detect_time_s | false positives (mean) |
+|---|---|---|---|
+| 4 | 1.00 +/- 0.00 | 10.65 | 0.0 |
+| 6 | 0.82 +/- 0.07 | 15.11 | 6.9 |
+| 8 | 0.84 +/- 0.07 | 19.17 | 10.1 |
+| 10 | 0.73 +/- 0.05 | 19.80 | 13.0 |
+| 12 | 0.74 +/- 0.03 | 20.95 | 15.7 |
+| 14 | 0.67 +/- 0.05 | 21.26 | 17.0 |
+| 16 | 0.65 +/- 0.03 | 22.37 | 19.5 |
+| 18 | 0.61 +/- 0.05 | 22.65 | 19.8 |
+| 20 | 0.51 +/- 0.04 | 22.33 | 19.6 |
+
+Finding: coverage ranges from 0.51 (at N=20) to 1.00 (at N=4) across the swept range. False positives were observed in 8/9 configurations tested.

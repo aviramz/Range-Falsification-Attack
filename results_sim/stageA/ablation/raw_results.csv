@@ -1,0 +1,281 @@
+variant,scenario,seed,coverage,n_false_positives,mean_latency_cycles,n_pre_onset_declarations
+paper,"default (N=15, staircase)",1,0.6428571428571429,13,78.22222222222223,0
+paper,"default (N=15, staircase)",2,0.6428571428571429,27,77.0,0
+paper,"default (N=15, staircase)",3,0.6428571428571429,23,89.11111111111111,0
+paper,"default (N=15, staircase)",4,0.7142857142857143,20,93.7,0
+paper,"default (N=15, staircase)",5,0.7142857142857143,12,92.7,0
+paper,"default (N=15, staircase)",6,0.6428571428571429,10,76.44444444444444,0
+paper,"default (N=15, staircase)",7,0.6428571428571429,19,88.55555555555556,0
+paper,"default (N=15, staircase)",8,0.7142857142857143,11,87.8,0
+paper,"default (N=15, staircase)",9,0.7142857142857143,15,89.2,0
+paper,"default (N=15, staircase)",10,0.7142857142857143,25,92.9,0
+paper,"default (N=15, staircase)",11,0.5714285714285714,24,82.25,0
+paper,"default (N=15, staircase)",12,0.7857142857142857,17,101.81818181818181,0
+paper,"default (N=15, staircase)",13,0.7142857142857143,26,89.44444444444444,1
+paper,"default (N=15, staircase)",14,0.7142857142857143,24,98.11111111111111,1
+paper,"default (N=15, staircase)",15,0.7142857142857143,22,80.9,0
+paper,"default (N=15, staircase)",16,0.6428571428571429,16,71.125,1
+paper,"default (N=15, staircase)",17,0.7142857142857143,17,94.4,0
+paper,"default (N=15, staircase)",18,0.5,16,63.857142857142854,0
+paper,"default (N=15, staircase)",19,0.7142857142857143,14,97.7,0
+paper,"default (N=15, staircase)",20,0.6428571428571429,21,92.22222222222223,0
+paper,N=4,1,1.0,6,11.0,0
+paper,N=4,2,1.0,6,11.0,0
+paper,N=4,3,1.0,6,11.0,0
+paper,N=4,4,1.0,6,11.0,0
+paper,N=4,5,1.0,6,11.0,0
+paper,N=4,6,1.0,6,11.0,0
+paper,N=4,7,1.0,6,11.0,0
+paper,N=4,8,1.0,6,11.0,0
+paper,N=4,9,1.0,6,11.0,0
+paper,N=4,10,1.0,6,11.0,0
+paper,N=4,11,1.0,6,11.0,0
+paper,N=4,12,1.0,6,11.0,0
+paper,N=4,13,1.0,6,11.0,0
+paper,N=4,14,1.0,6,11.0,0
+paper,N=4,15,1.0,6,11.0,0
+paper,N=4,16,1.0,6,11.0,0
+paper,N=4,17,1.0,6,11.0,0
+paper,N=4,18,1.0,6,11.0,0
+paper,N=4,19,1.0,6,11.0,0
+paper,N=4,20,1.0,6,11.0,0
+paper,no attack,1,0.0,2,,0
+paper,no attack,2,0.0,0,,0
+paper,no attack,3,0.0,2,,0
+paper,no attack,4,0.0,0,,0
+paper,no attack,5,0.0,0,,0
+paper,no attack,6,0.0,0,,0
+paper,no attack,7,0.0,0,,0
+paper,no attack,8,0.0,0,,0
+paper,no attack,9,0.0,2,,0
+paper,no attack,10,0.0,2,,0
+paper,no attack,11,0.0,0,,0
+paper,no attack,12,0.0,0,,0
+paper,no attack,13,0.07142857142857142,4,,1
+paper,no attack,14,0.07142857142857142,0,,1
+paper,no attack,15,0.0,0,,0
+paper,no attack,16,0.07142857142857142,0,,1
+paper,no attack,17,0.0,0,,0
+paper,no attack,18,0.0,0,,0
+paper,no attack,19,0.0,0,,0
+paper,no attack,20,0.0,0,,0
+paper,"fictitious point, smart, gate on",1,1.0,4,,14
+paper,"fictitious point, smart, gate on",2,1.0,0,,14
+paper,"fictitious point, smart, gate on",3,1.0,0,,14
+paper,"fictitious point, smart, gate on",4,1.0,0,,14
+paper,"fictitious point, smart, gate on",5,1.0,1,,14
+paper,"fictitious point, smart, gate on",6,1.0,0,,14
+paper,"fictitious point, smart, gate on",7,1.0,0,,14
+paper,"fictitious point, smart, gate on",8,1.0,0,,14
+paper,"fictitious point, smart, gate on",9,1.0,0,,14
+paper,"fictitious point, smart, gate on",10,1.0,2,,14
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",1,0.6428571428571429,14,90.0,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",2,0.6428571428571429,26,84.88888888888889,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",3,0.6428571428571429,21,92.55555555555556,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",4,0.7142857142857143,17,90.3,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",5,0.7142857142857143,12,92.1,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",6,0.7142857142857143,11,85.0,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",7,0.6428571428571429,22,87.0,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",8,0.7142857142857143,16,92.3,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",9,0.7142857142857143,15,96.5,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",10,0.7142857142857143,25,86.4,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",11,0.5714285714285714,23,86.625,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",12,0.7142857142857143,18,90.3,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",13,0.7142857142857143,24,88.4,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",14,0.7142857142857143,29,74.6,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",15,0.7142857142857143,23,80.7,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",16,0.6428571428571429,19,88.88888888888889,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",17,0.7142857142857143,20,91.0,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",18,0.5,18,90.42857142857143,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",19,0.6428571428571429,14,87.0,0
+B2 only (all-pair L3/witness + gate calibration),"default (N=15, staircase)",20,0.6428571428571429,24,91.33333333333333,0
+B2 only (all-pair L3/witness + gate calibration),N=4,1,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,2,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,3,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,4,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,5,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,6,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,7,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,8,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,9,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,10,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,11,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,12,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,13,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,14,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,15,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,16,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,17,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,18,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,19,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),N=4,20,1.0,6,11.0,0
+B2 only (all-pair L3/witness + gate calibration),no attack,1,0.0,0,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,2,0.0,0,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,3,0.0,2,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,4,0.0,2,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,5,0.0,0,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,6,0.0,0,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,7,0.0,4,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,8,0.0,4,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,9,0.0,0,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,10,0.0,2,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,11,0.0,1,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,12,0.0,0,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,13,0.0,2,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,14,0.07142857142857142,2,65.0,0
+B2 only (all-pair L3/witness + gate calibration),no attack,15,0.0,0,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,16,0.0,2,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,17,0.0,2,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,18,0.0,2,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,19,0.0,0,,0
+B2 only (all-pair L3/witness + gate calibration),no attack,20,0.0,2,,0
+B2 only (all-pair L3/witness + gate calibration),"fictitious point, smart, gate on",1,0.7142857142857143,0,86.7,0
+B2 only (all-pair L3/witness + gate calibration),"fictitious point, smart, gate on",2,0.9285714285714286,0,96.61538461538461,0
+B2 only (all-pair L3/witness + gate calibration),"fictitious point, smart, gate on",3,0.9285714285714286,2,103.46153846153847,0
+B2 only (all-pair L3/witness + gate calibration),"fictitious point, smart, gate on",4,0.8571428571428571,4,93.41666666666667,0
+B2 only (all-pair L3/witness + gate calibration),"fictitious point, smart, gate on",5,0.7857142857142857,0,94.45454545454545,0
+B2 only (all-pair L3/witness + gate calibration),"fictitious point, smart, gate on",6,0.7857142857142857,0,99.54545454545455,0
+B2 only (all-pair L3/witness + gate calibration),"fictitious point, smart, gate on",7,0.8571428571428571,2,93.0,0
+B2 only (all-pair L3/witness + gate calibration),"fictitious point, smart, gate on",8,0.7142857142857143,2,92.9,0
+B2 only (all-pair L3/witness + gate calibration),"fictitious point, smart, gate on",9,0.7142857142857143,0,93.8,0
+B2 only (all-pair L3/witness + gate calibration),"fictitious point, smart, gate on",10,0.7142857142857143,0,96.2,0
+B3 only (attributed aggregate),"default (N=15, staircase)",1,0.6428571428571429,12,80.22222222222223,0
+B3 only (attributed aggregate),"default (N=15, staircase)",2,0.6428571428571429,25,78.66666666666667,0
+B3 only (attributed aggregate),"default (N=15, staircase)",3,0.6428571428571429,22,91.0,0
+B3 only (attributed aggregate),"default (N=15, staircase)",4,0.7142857142857143,20,95.3,0
+B3 only (attributed aggregate),"default (N=15, staircase)",5,0.7142857142857143,12,95.0,0
+B3 only (attributed aggregate),"default (N=15, staircase)",6,0.6428571428571429,10,77.77777777777777,0
+B3 only (attributed aggregate),"default (N=15, staircase)",7,0.6428571428571429,19,91.11111111111111,0
+B3 only (attributed aggregate),"default (N=15, staircase)",8,0.7142857142857143,9,89.1,0
+B3 only (attributed aggregate),"default (N=15, staircase)",9,0.7142857142857143,12,92.1,0
+B3 only (attributed aggregate),"default (N=15, staircase)",10,0.7142857142857143,25,95.0,0
+B3 only (attributed aggregate),"default (N=15, staircase)",11,0.5714285714285714,23,84.25,0
+B3 only (attributed aggregate),"default (N=15, staircase)",12,0.7142857142857143,17,95.0,0
+B3 only (attributed aggregate),"default (N=15, staircase)",13,0.7142857142857143,24,91.77777777777777,1
+B3 only (attributed aggregate),"default (N=15, staircase)",14,0.7142857142857143,21,101.55555555555556,1
+B3 only (attributed aggregate),"default (N=15, staircase)",15,0.7142857142857143,22,84.2,0
+B3 only (attributed aggregate),"default (N=15, staircase)",16,0.6428571428571429,12,73.875,1
+B3 only (attributed aggregate),"default (N=15, staircase)",17,0.7142857142857143,16,95.8,0
+B3 only (attributed aggregate),"default (N=15, staircase)",18,0.5,16,64.85714285714286,0
+B3 only (attributed aggregate),"default (N=15, staircase)",19,0.6428571428571429,13,90.77777777777777,0
+B3 only (attributed aggregate),"default (N=15, staircase)",20,0.6428571428571429,21,94.44444444444444,0
+B3 only (attributed aggregate),N=4,1,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,2,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,3,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,4,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,5,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,6,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,7,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,8,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,9,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,10,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,11,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,12,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,13,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,14,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,15,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,16,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,17,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,18,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,19,1.0,0,11.0,0
+B3 only (attributed aggregate),N=4,20,1.0,0,11.0,0
+B3 only (attributed aggregate),no attack,1,0.0,2,,0
+B3 only (attributed aggregate),no attack,2,0.0,0,,0
+B3 only (attributed aggregate),no attack,3,0.0,2,,0
+B3 only (attributed aggregate),no attack,4,0.0,0,,0
+B3 only (attributed aggregate),no attack,5,0.0,0,,0
+B3 only (attributed aggregate),no attack,6,0.0,0,,0
+B3 only (attributed aggregate),no attack,7,0.0,0,,0
+B3 only (attributed aggregate),no attack,8,0.0,0,,0
+B3 only (attributed aggregate),no attack,9,0.0,2,,0
+B3 only (attributed aggregate),no attack,10,0.0,2,,0
+B3 only (attributed aggregate),no attack,11,0.0,0,,0
+B3 only (attributed aggregate),no attack,12,0.0,0,,0
+B3 only (attributed aggregate),no attack,13,0.07142857142857142,4,,1
+B3 only (attributed aggregate),no attack,14,0.07142857142857142,0,,1
+B3 only (attributed aggregate),no attack,15,0.0,0,,0
+B3 only (attributed aggregate),no attack,16,0.07142857142857142,0,,1
+B3 only (attributed aggregate),no attack,17,0.0,0,,0
+B3 only (attributed aggregate),no attack,18,0.0,0,,0
+B3 only (attributed aggregate),no attack,19,0.0,0,,0
+B3 only (attributed aggregate),no attack,20,0.0,0,,0
+B3 only (attributed aggregate),"fictitious point, smart, gate on",1,1.0,4,,14
+B3 only (attributed aggregate),"fictitious point, smart, gate on",2,1.0,0,,14
+B3 only (attributed aggregate),"fictitious point, smart, gate on",3,1.0,0,,14
+B3 only (attributed aggregate),"fictitious point, smart, gate on",4,1.0,0,,14
+B3 only (attributed aggregate),"fictitious point, smart, gate on",5,1.0,0,,14
+B3 only (attributed aggregate),"fictitious point, smart, gate on",6,1.0,0,,14
+B3 only (attributed aggregate),"fictitious point, smart, gate on",7,1.0,0,,14
+B3 only (attributed aggregate),"fictitious point, smart, gate on",8,1.0,0,,14
+B3 only (attributed aggregate),"fictitious point, smart, gate on",9,1.0,0,,14
+B3 only (attributed aggregate),"fictitious point, smart, gate on",10,1.0,2,,14
+stage A (all fixes),"default (N=15, staircase)",1,0.6428571428571429,12,92.33333333333333,0
+stage A (all fixes),"default (N=15, staircase)",2,0.6428571428571429,25,86.55555555555556,0
+stage A (all fixes),"default (N=15, staircase)",3,0.6428571428571429,21,94.55555555555556,0
+stage A (all fixes),"default (N=15, staircase)",4,0.7142857142857143,17,91.9,0
+stage A (all fixes),"default (N=15, staircase)",5,0.7142857142857143,12,94.0,0
+stage A (all fixes),"default (N=15, staircase)",6,0.7142857142857143,10,86.4,0
+stage A (all fixes),"default (N=15, staircase)",7,0.6428571428571429,20,89.33333333333333,0
+stage A (all fixes),"default (N=15, staircase)",8,0.7142857142857143,16,94.2,0
+stage A (all fixes),"default (N=15, staircase)",9,0.6428571428571429,14,88.55555555555556,0
+stage A (all fixes),"default (N=15, staircase)",10,0.7142857142857143,23,88.1,0
+stage A (all fixes),"default (N=15, staircase)",11,0.5714285714285714,23,88.75,0
+stage A (all fixes),"default (N=15, staircase)",12,0.7142857142857143,18,91.5,0
+stage A (all fixes),"default (N=15, staircase)",13,0.7142857142857143,21,90.6,0
+stage A (all fixes),"default (N=15, staircase)",14,0.7142857142857143,29,77.2,0
+stage A (all fixes),"default (N=15, staircase)",15,0.7142857142857143,22,82.8,0
+stage A (all fixes),"default (N=15, staircase)",16,0.6428571428571429,18,91.33333333333333,0
+stage A (all fixes),"default (N=15, staircase)",17,0.7142857142857143,18,93.1,0
+stage A (all fixes),"default (N=15, staircase)",18,0.5,17,92.42857142857143,0
+stage A (all fixes),"default (N=15, staircase)",19,0.6428571428571429,14,88.66666666666667,0
+stage A (all fixes),"default (N=15, staircase)",20,0.6428571428571429,23,93.66666666666667,0
+stage A (all fixes),N=4,1,1.0,0,11.0,0
+stage A (all fixes),N=4,2,1.0,0,11.0,0
+stage A (all fixes),N=4,3,1.0,0,11.0,0
+stage A (all fixes),N=4,4,1.0,0,11.0,0
+stage A (all fixes),N=4,5,1.0,0,11.0,0
+stage A (all fixes),N=4,6,1.0,0,11.0,0
+stage A (all fixes),N=4,7,1.0,0,11.0,0
+stage A (all fixes),N=4,8,1.0,0,11.0,0
+stage A (all fixes),N=4,9,1.0,0,11.0,0
+stage A (all fixes),N=4,10,1.0,0,11.0,0
+stage A (all fixes),N=4,11,1.0,0,11.0,0
+stage A (all fixes),N=4,12,1.0,0,11.0,0
+stage A (all fixes),N=4,13,1.0,0,11.0,0
+stage A (all fixes),N=4,14,1.0,0,11.0,0
+stage A (all fixes),N=4,15,1.0,0,11.0,0
+stage A (all fixes),N=4,16,1.0,0,11.0,0
+stage A (all fixes),N=4,17,1.0,0,11.0,0
+stage A (all fixes),N=4,18,1.0,0,11.0,0
+stage A (all fixes),N=4,19,1.0,0,11.0,0
+stage A (all fixes),N=4,20,1.0,0,11.0,0
+stage A (all fixes),no attack,1,0.0,0,,0
+stage A (all fixes),no attack,2,0.0,0,,0
+stage A (all fixes),no attack,3,0.0,2,,0
+stage A (all fixes),no attack,4,0.0,1,,0
+stage A (all fixes),no attack,5,0.0,0,,0
+stage A (all fixes),no attack,6,0.0,0,,0
+stage A (all fixes),no attack,7,0.0,2,,0
+stage A (all fixes),no attack,8,0.0,4,,0
+stage A (all fixes),no attack,9,0.0,0,,0
+stage A (all fixes),no attack,10,0.0,2,,0
+stage A (all fixes),no attack,11,0.0,1,,0
+stage A (all fixes),no attack,12,0.0,0,,0
+stage A (all fixes),no attack,13,0.0,2,,0
+stage A (all fixes),no attack,14,0.07142857142857142,2,153.0,0
+stage A (all fixes),no attack,15,0.0,0,,0
+stage A (all fixes),no attack,16,0.0,2,,0
+stage A (all fixes),no attack,17,0.0,2,,0
+stage A (all fixes),no attack,18,0.0,2,,0
+stage A (all fixes),no attack,19,0.0,0,,0
+stage A (all fixes),no attack,20,0.0,2,,0
+stage A (all fixes),"fictitious point, smart, gate on",1,0.7142857142857143,0,86.7,0
+stage A (all fixes),"fictitious point, smart, gate on",2,0.9285714285714286,0,96.6923076923077,0
+stage A (all fixes),"fictitious point, smart, gate on",3,0.9285714285714286,2,103.53846153846153,0
+stage A (all fixes),"fictitious point, smart, gate on",4,0.8571428571428571,3,93.58333333333333,0
+stage A (all fixes),"fictitious point, smart, gate on",5,0.7857142857142857,0,95.18181818181819,0
+stage A (all fixes),"fictitious point, smart, gate on",6,0.7857142857142857,0,99.54545454545455,0
+stage A (all fixes),"fictitious point, smart, gate on",7,0.8571428571428571,2,93.08333333333333,0
+stage A (all fixes),"fictitious point, smart, gate on",8,0.7142857142857143,2,92.9,0
+stage A (all fixes),"fictitious point, smart, gate on",9,0.7142857142857143,0,93.8,0
+stage A (all fixes),"fictitious point, smart, gate on",10,0.7142857142857143,0,96.4,0

@@ -1,0 +1,36 @@
+n6_cv_train34 20.0
+   n6_delay_stair {'runs': 5, 'tp': 25, 'fp': 100, 'obs': 25, 'sure': 14, 'after': 11, 'never': 0, 'lo_h': 2} prec 20%
+   n6_fict_ramp {'runs': 5, 'tp': 24, 'fp': 5, 'obs': 25, 'sure': 21, 'after': 3, 'never': 1, 'lo_h': 0} prec 83%
+   n6_final_stair {'runs': 5, 'tp': 25, 'fp': 100, 'obs': 25, 'sure': 23, 'after': 2, 'never': 0, 'lo_h': 0} prec 20%
+   n6_report_ramp {'runs': 5, 'tp': 25, 'fp': 100, 'obs': 25, 'sure': 13, 'after': 12, 'never': 0, 'lo_h': 0} prec 20%
+   n6_report_stair {'runs': 5, 'tp': 25, 'fp': 100, 'obs': 25, 'sure': 15, 'after': 10, 'never': 0, 'lo_h': 3} prec 20%
+   n6_report_ramp smart {'runs': 5, 'tp': 25, 'fp': 100, 'obs': 25, 'sure': 12, 'after': 13, 'never': 0, 'lo_h': 0} prec 20%
+   n6_report_stair smart {'runs': 5, 'tp': 25, 'fp': 100, 'obs': 25, 'sure': 15, 'after': 10, 'never': 0, 'lo_h': 3} prec 20%
+   TOTAL {'runs': 35, 'tp': 174, 'fp': 605, 'obs': 175, 'sure': 113, 'after': 61, 'never': 1, 'lo_h': 8} prec 22%
+n6_cv_train45 20.0
+   n6_delay_stair {'runs': 5, 'tp': 25, 'fp': 100, 'obs': 25, 'sure': 13, 'after': 12, 'never': 0, 'lo_h': 4} prec 20%
+   n6_fict_ramp {'runs': 5, 'tp': 24, 'fp': 2, 'obs': 25, 'sure': 21, 'after': 3, 'never': 1, 'lo_h': 0} prec 92%
+   n6_final_stair {'runs': 5, 'tp': 25, 'fp': 98, 'obs': 25, 'sure': 25, 'after': 0, 'never': 0, 'lo_h': 0} prec 20%
+   n6_report_ramp {'runs': 5, 'tp': 25, 'fp': 88, 'obs': 25, 'sure': 14, 'after': 11, 'never': 0, 'lo_h': 1} prec 22%
+   n6_report_stair {'runs': 5, 'tp': 25, 'fp': 97, 'obs': 25, 'sure': 16, 'after': 9, 'never': 0, 'lo_h': 4} prec 20%
+   n6_report_ramp smart {'runs': 5, 'tp': 25, 'fp': 88, 'obs': 25, 'sure': 14, 'after': 11, 'never': 0, 'lo_h': 1} prec 22%
+   n6_report_stair smart {'runs': 5, 'tp': 25, 'fp': 97, 'obs': 25, 'sure': 16, 'after': 9, 'never': 0, 'lo_h': 4} prec 20%
+   TOTAL {'runs': 35, 'tp': 174, 'fp': 570, 'obs': 175, 'sure': 119, 'after': 55, 'never': 1, 'lo_h': 14} prec 23%
+n12_fix_tfrom10 10.0
+   n12_delay_stair {'runs': 3, 'tp': 30, 'fp': 19, 'obs': 33, 'sure': 26, 'after': 4, 'never': 3, 'lo_h': 0} prec 61%
+   n12_fict_ramp {'runs': 3, 'tp': 16, 'fp': 1, 'obs': 33, 'sure': 15, 'after': 1, 'never': 17, 'lo_h': 0} prec 94%
+   n12_final_stair {'runs': 3, 'tp': 33, 'fp': 197, 'obs': 33, 'sure': 27, 'after': 6, 'never': 0, 'lo_h': 0} prec 14%
+   n12_report_ramp {'runs': 3, 'tp': 28, 'fp': 62, 'obs': 33, 'sure': 21, 'after': 7, 'never': 5, 'lo_h': 0} prec 31%
+   n12_report_stair {'runs': 3, 'tp': 30, 'fp': 34, 'obs': 33, 'sure': 27, 'after': 3, 'never': 3, 'lo_h': 0} prec 47%
+   n12_report_ramp smart {'runs': 3, 'tp': 28, 'fp': 62, 'obs': 33, 'sure': 21, 'after': 7, 'never': 5, 'lo_h': 0} prec 31%
+   n12_report_stair smart {'runs': 3, 'tp': 30, 'fp': 34, 'obs': 33, 'sure': 27, 'after': 3, 'never': 3, 'lo_h': 0} prec 47%
+   TOTAL {'runs': 21, 'tp': 195, 'fp': 409, 'obs': 231, 'sure': 164, 'after': 31, 'never': 36, 'lo_h': 0} prec 32%
+n12_fix_tfrom15 10.0
+   n12_delay_stair {'runs': 3, 'tp': 30, 'fp': 19, 'obs': 33, 'sure': 26, 'after': 4, 'never': 3, 'lo_h': 0} prec 61%
+   n12_fict_ramp {'runs': 3, 'tp': 16, 'fp': 1, 'obs': 33, 'sure': 15, 'after': 1, 'never': 17, 'lo_h': 0} prec 94%
+   n12_final_stair {'runs': 3, 'tp': 33, 'fp': 200, 'obs': 33, 'sure': 26, 'after': 7, 'never': 0, 'lo_h': 0} prec 14%
+   n12_report_ramp {'runs': 3, 'tp': 28, 'fp': 64, 'obs': 33, 'sure': 25, 'after': 3, 'never': 5, 'lo_h': 0} prec 30%
+   n12_report_stair {'runs': 3, 'tp': 30, 'fp': 35, 'obs': 33, 'sure': 26, 'after': 4, 'never': 3, 'lo_h': 0} prec 46%
+   n12_report_ramp smart {'runs': 3, 'tp': 28, 'fp': 64, 'obs': 33, 'sure': 25, 'after': 3, 'never': 5, 'lo_h': 0} prec 30%
+   n12_report_stair smart {'runs': 3, 'tp': 30, 'fp': 35, 'obs': 33, 'sure': 26, 'after': 4, 'never': 3, 'lo_h': 0} prec 46%
+   TOTAL {'runs': 21, 'tp': 195, 'fp': 418, 'obs': 231, 'sure': 169, 'after': 26, 'never': 36, 'lo_h': 0} prec 32%

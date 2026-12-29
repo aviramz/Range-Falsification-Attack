@@ -22,6 +22,13 @@ class RelativeRangeEKF:
         self.x = np.array([initial_p[0], initial_p[1], initial_v[0], initial_v[1]], dtype=float)
         self.P = np.diag([init_pos_var, init_pos_var, init_vel_var, init_vel_var])
         self.q = process_noise_q
+        self.base_q = process_noise_q  # Sec. 9.5: fixed baseline for
+                                         # maneuver-aware scaling (self.q
+                                         # may be temporarily scaled up by
+                                         # the caller during a detected
+                                         # maneuver; base_q is never
+                                         # mutated, so scaling is always
+                                         # relative to the true baseline)
         self.R = range_noise_std ** 2
         self.min_range = 1e-6  # true numerical-zero guard only (was 1e-3,
                                  # i.e. 1mm -- far too conservative: for any

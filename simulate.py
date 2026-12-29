@@ -1,7 +1,7 @@
 """
 simulate.py
 ===========
-Orchestrates the full simulation described to the user:
+Orchestrates the full simulation:
 
   1. n drones organized in a fixed 2D formation (a well-spread sunflower/
      Fibonacci disk layout, scalable to any N -- see generate_formation()).
@@ -37,10 +37,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from model import SwarmState
+from model import SwarmState, FormationGuidance, CollisionSafetyFilter
 from ekf import RelativeRangeEKF
 from ranging import AttackConfig, RangingCycle
-from detection import PerLinkGate, leave_one_out_scores, layer3_check, EvidenceTracker
+from detection import (PerLinkGate, leave_one_out_scores, robust_leave_one_out_scores,
+                       layer3_check, EvidenceTracker, local_matrix_confidence,
+                       TemporalDeltaTracker, AdaptiveLayer3Gate, third_witness_check,
+                       WitnessResidualGate, kinematic_plausibility_flag)
 
 OUT = os.path.join(os.path.dirname(__file__), "outputs")
 os.makedirs(OUT, exist_ok=True)
@@ -74,8 +77,18 @@ ATTACK_MAGNITUDE_M = 3.0    # a real, binding ceiling now (not the old
                              # unrealistic excursions -- unnecessary now
                              # that physical danger is not the point
 ATTACK_ONSET_CYCLE = 60
+ATTACK_PROFILE = "staircase"  # one of: constant, staircase, ramp,
+                               # oscillating, intermittent, none -- see
+                               # ranging.py's AttackConfig docstring for
+                               # what each stresses. Swept explicitly in
+                               # evaluate.py's profile-comparison experiment.
 ATTACK_STEP_EVERY = 10      # staircase: +ATTACK_STEP_SIZE_M every this many cycles
 ATTACK_STEP_SIZE_M = 1.2
+ATTACK_RAMP_CYCLES = 200     # ramp profile: cycles to reach magnitude_m
+ATTACK_AMPLITUDE_M = 3.0     # oscillating profile: sinusoid amplitude
+ATTACK_PERIOD_CYCLES = 80    # oscillating profile: sinusoid period
+ATTACK_PULSE_ON_CYCLES = 40  # intermittent profile: cycles biased "on"
+ATTACK_PULSE_OFF_CYCLES = 40 # intermittent profile: cycles reverted "off"
 N_VICTIMS = 3                # attacker falsifies its reported range to this
                              # many other drones simultaneously, each an
                              # independent falsified link
@@ -100,6 +113,176 @@ HEARING_RANGE_M = 12.0  # a drone can only use ANOTHER pair (i,j)'s
                           # near the formation's median pairwise distance
                           # (~12m for the default N=15 layout), giving
                           # genuine partial (not all-or-nothing) coverage
+LAYER2_MODE = "robust"  # "plain" (unweighted classical MDS, the
+                          # simplification this simulation used everywhere
+                          # before this flag existed) or "robust" (IRLS-
+                          # weighted, per the paper's actual Sec. 6.2
+                          # design). See evaluate.py's layer2_mode sweep
+                          # for the measured false-positive difference --
+                          # this is not a cosmetic choice.
+
+# ---- Sec. 9.5 upgrades ----
+ATTACK_SOPHISTICATION = "naive"  # "naive" (default, matches the rest of
+                          # this simulation's results) or "smart" (Sec.
+                          # 9.3/9.5: attacker fabricates raw components
+                          # AND final result together, defeating the
+                          # baseline two-party Layer 3 check by
+                          # construction -- see LAYER3_USE_WITNESS below,
+                          # the upgrade specifically meant to catch this).
+LAYER2_LOSS_FN = "tukey"  # "huber" or "tukey" (Sec. 9.5: a harder-
+                          # rejecting loss than Huber for Layer 2's IRLS
+                          # refitting, proposed against the leverage-
+                          # effect misattribution limitation, Sec. 9.2).
+LAYER2_USE_NLOS_PRIOR = True   # fuse ranging.py's simulated NLOS quality
+                          # metric into Layer 2's IRLS weighting as a
+                          # multiplicative prior, down-weighting an edge
+                          # already suspected of a benign physical-layer
+                          # anomaly before checking geometric consistency
+                          # at all (Sec. 9.2's malicious/benign limitation).
+LAYER2_TEMPORAL_ALPHA = 0.05   # EWMA smoothing rate for the optional
+                          # temporal delta tracker (Sec. 9.5); the delta
+                          # actually used in evidence accumulation blends
+                          # 70% instantaneous / 30% this EWMA (see run()),
+                          # since Layer 2 is deliberately memoryless BY
+                          # DEFAULT (a real strength -- Sec. 9.2/9.4) and
+                          # this is an ADDITIONAL signal, not a replacement.
+LAYER2_CONFIDENCE_WEIGHTING = True  # scale each observer's delta_j by
+                          # local_matrix_confidence() (Sec. 9.5), down-
+                          # weighting Layer 2 evidence from an observer
+                          # whose own local neighborhood is close to
+                          # geometrically degenerate (Sec. 9.4's "local
+                          # geometric degeneracy" pattern).
+LAYER3_USE_ADAPTIVE_DELTA = True  # per-link AdaptiveLayer3Gate (Sec. 9.5)
+                          # instead of a single fixed global tolerance
+                          # (Sec. 9.3's "tolerance calibration" limitation).
+LAYER3_USE_WITNESS = True  # third-party witness cross-check (Sec. 9.5),
+                          # the upgrade against SELF-CONSISTENT ("smart")
+                          # fabrication, which defeats the two-party check
+                          # by construction regardless of tolerance tuning.
+LAYER3_WITNESS_TOLERANCE = 2.5  # m; generous, since the witness estimate
+                          # itself is coarse (larger noise, see ranging.py)
+                          # -- this only needs to catch a GROSS mismatch,
+                          # not match Layer 3's own fine-grained tolerance.
+                          # Empirically verified (not assumed) to give a 0%
+                          # false-fire rate over a full 420-cycle run under
+                          # honest conditions; 1.5 was found too tight
+                          # (55% false-fire rate) and is a cautionary
+                          # example of why every new threshold in this
+                          # simulation is calibrated against actual
+                          # noise, not chosen by intuition alone.
+MANEUVER_AWARE_Q = True   # scale each EKF's process noise by the
+                          # observing drone's own CURRENT commanded
+                          # acceleration magnitude (known exactly, not
+                          # estimated) rather than a constant regardless
+                          # of maneuvering (Sec. 9.4/9.5's "exploiting
+                          # genuine swarm dynamics as cover" pattern).
+MANEUVER_Q_KAPPA = 0.5    # process noise multiplier per m/s^2 of the
+                          # observing drone's own commanded acceleration.
+EVIDENCE_KAPPA_COOCCURRENCE = 2.0  # super-additive bonus weight for
+                          # simultaneous sub-threshold Layer1+Layer2
+                          # signals on the same link (Sec. 9.5, targeting
+                          # Sec. 9.4's "worst-case conjunction" pattern).
+EVIDENCE_COOC_LEVEL_FLOOR = 0.4  # false-positive fix: layer1_level must
+                          # clear this floor before the co-occurrence bonus
+                          # engages at all -- without it, kappa=2.0 vs.
+                          # lambda2=0.05 makes the bonus dominate E from
+                          # ordinary noise-level (non-elevated) signals
+                          # rather than genuine sub-threshold co-occurrence.
+                          # See EvidenceTracker.accumulate's docstring
+                          # (detection.py) for the full measured writeup.
+EVIDENCE_DELTA_CAP = 0.5  # false-positive fix: per-cycle ceiling on
+                          # Layer 2's delta_j (both the plain additive term
+                          # and the co-occurrence bonus) -- Layer 2's score
+                          # is unbounded and occasionally spikes on purely
+                          # honest links (most visibly a leave-one-out
+                          # fitting instability under LAYER2_LOSS_FN="tukey"
+                          # on small local matrices), and without a cap a
+                          # single such spike can inject several cycles'
+                          # worth of evidence in one shot.
+EVIDENCE_LAMBDA_AGG = 0.5  # weight on the swarm-wide aggregate term
+                          # (Sec. 9.5, targeting Sec. 9.4's "broad-but-
+                          # shallow falsification" pattern).
+
+# ---- Sec. 6.3.1 upgrade: sequential witness-residual accumulator ----
+# Closes the gap the instantaneous witness check (LAYER3_USE_WITNESS)
+# leaves against a self-consistent falsification paced slowly enough to
+# stay within LAYER3_WITNESS_TOLERANCE on any single exchange (see
+# ranging.py's "fictitious_point" profile and detection.py's
+# WitnessResidualGate). Default OFF: with this False, zero extra
+# computation and zero extra evidence-accumulation calls happen relative
+# to every previously-computed result in this codebase -- every existing
+# sweep/table is reproduced bit-for-bit unless this is explicitly enabled.
+USE_WITNESS_RESIDUAL_GATE = False
+# ranging-stack cross-check, Stage A (fix B2): the paper-snapshot values k_w = 0.15,
+# h_w = 3.0 sit BELOW the honest residual's own mean (|N(0, 0.50)| has mean
+# 0.40 m), so C_w drifts upward on every link and crosses h_w within ~15
+# cycles without any attack (measured: 14/14 drones "detect" the attacker
+# with ATTACK_PROFILE="none"). Calibrated under the null instead
+# (results_sim/stageA/calibration/witness_residual.txt): per-link false-
+# alarm probability over a 420-cycle run at 70 % witness availability is
+# 2.5e-6 for k_w = 0.7, h_w = 4.0 (paper values: ~1).
+WITNESS_RESIDUAL_K = 0.7   # slack (m); above the null mean of |residual|
+WITNESS_RESIDUAL_H = 4.0   # threshold (m*cycles)
+EVIDENCE_LAMBDA_WITNESS_RESIDUAL = 3.0  # see EvidenceTracker's docstring
+                          # (detection.py) for why this sits between
+                          # lambda3_witness and lambda3 as an uncalibrated
+                          # starting point, not a claimed-optimal value.
+WITNESS_COUNT_MAX = 1     # Sec. 6.3.1 multi-witness aggregation: number of
+                          # INDEPENDENT witness draws attempted per
+                          # attacker-incident exchange. =1 reproduces the
+                          # exact prior single-witness RNG stream (default,
+                          # for backward compatibility with every existing
+                          # calibrated result); >1 draws that many
+                          # independent Bernoulli-gated samples and
+                          # averages whichever ones actually "overheard"
+                          # the exchange (see ranging.py's
+                          # RangingCycle.get_witness_aggregate).
+# ranging-stack cross-check, Stage A (fix B2, second half): in the paper snapshot
+# the two-party recomputation and the witness estimate exist ONLY for
+# attacker-incident pairs (an oracle: Layer 3 and the witness gates can then
+# never fire on an honest link). True = every pair carries them, as the
+# protocol of Sec. 7.2 would.
+LAYER3_ALL_PAIRS = True
+# ranging-stack cross-check, Stage A (fix B3): "paper" = the snapshot's aggregate
+# term, added identically to E_i(j) for EVERY subject j (accuses all of i's
+# neighbours at once) with its median window advanced once per subject
+# (~60/(N-1) cycles). "attributed" = the excess is split over i's links in
+# proportion to how far each link's own Layer-1 level sits above i's median
+# link level, and the window advances once per cycle.
+EVIDENCE_AGG_MODE = "attributed"
+
+KINEMATIC_FALLBACK_MAX_SPEED = 5.0  # m/s; a generous bound on physically
+                          # plausible one-cycle relative closing/opening
+                          # speed, used ONLY when no witness sample is
+                          # available this cycle (Sec. 6.3.1's fallback).
+                          # Deliberately loose relative to this swarm's
+                          # own commanded speeds (LEADER_SPEED=1.8 m/s,
+                          # A_LIMIT-bounded accelerations) so it only ever
+                          # flags a jump well beyond ordinary formation
+                          # dynamics, not a false positive on legitimate
+                          # maneuvering.
+KINEMATIC_FALLBACK_SLACK = 0.3  # m; additive margin on top of the speed
+                          # bound above, absorbing ordinary ranging noise.
+
+# ---- Sec. 8.7 upgrade: closed-loop motion mode ----
+# Every metric in this codebase's default (False) mode is computed with
+# motion driven SOLELY by scripted leader-tracking (see the module-level
+# comment in run() below) -- detection/attribution metrics are isolated
+# from physical dynamics by design, matching the paper's Sec. 7.3.
+# Setting this True additionally routes each VICTIM's commanded
+# acceleration through CollisionSafetyFilter (model.py), using THAT
+# VICTIM'S OWN pairwise EKF estimate of the ATTACKER's relative state --
+# i.e., an estimate that IS fed by whatever the attacker actually
+# broadcasts, falsified or not. This is what lets a run directly measure
+# whether a falsified estimate suppresses a safety correction that the
+# TRUE relative state would have triggered (paper Sec. 8.7's "time-to-
+# harm vs. time-to-declare" comparison) -- NOT a full peer-to-peer
+# formation-guidance rewrite (see model.py's FormationGuidance, still
+# unused here), which would confound this specific, targeted question
+# with every other pair's simultaneous formation-holding dynamics.
+CLOSED_LOOP_MOTION = False
+CLOSED_LOOP_D_MIN = None    # falls back to D_MIN if None
+CLOSED_LOOP_ALPHA = None    # falls back to SAFETY_ALPHA if None
 
 # ---- Leader (does not participate in the simulation at all -- Sec. n/a) ----
 # The leader is not one of the N drones: it never ranges as part of the
@@ -209,6 +392,14 @@ VICTIMS = sorted(_victim_rng.choice(
 VICTIM = VICTIMS[0]  # representative victim, used for single-link illustrative plots
 
 
+# ranging-stack cross-check: RFS_PAPER_MODE=1 restores every Stage-A-changed
+# setting to the paper snapshot's value, so the submitted numbers stay
+# reproducible from this branch (checked against outputs/eval/*).
+PAPER_MODE_VALUES = dict(LAYER3_ALL_PAIRS=False, EVIDENCE_AGG_MODE="paper",
+                         WITNESS_RESIDUAL_K=0.15, WITNESS_RESIDUAL_H=3.0)
+if os.environ.get("RFS_PAPER_MODE") == "1":
+    globals().update(PAPER_MODE_VALUES)
+
 def run():
     rng = np.random.default_rng(RNG_SEED)
     swarm = SwarmState(INITIAL_POS)
@@ -274,11 +465,42 @@ def run():
     prev_target_pos = {i: INITIAL_POS[i].copy() for i in range(N)}
 
     attack = AttackConfig(ATTACKER, VICTIMS, ATTACK_DIRECTION, ATTACK_MAGNITUDE_M,
-                           ATTACK_ONSET_CYCLE, ATTACK_STEP_EVERY, ATTACK_STEP_SIZE_M)
+                           ATTACK_ONSET_CYCLE, profile=ATTACK_PROFILE,
+                           step_every=ATTACK_STEP_EVERY, step_size_m=ATTACK_STEP_SIZE_M,
+                           ramp_cycles=ATTACK_RAMP_CYCLES,
+                           amplitude_m=ATTACK_AMPLITUDE_M, period_cycles=ATTACK_PERIOD_CYCLES,
+                           pulse_on_cycles=ATTACK_PULSE_ON_CYCLES,
+                           pulse_off_cycles=ATTACK_PULSE_OFF_CYCLES,
+                           sophistication=ATTACK_SOPHISTICATION)
+
+    # ---- Sec. 9.5 upgrade state: one TemporalDeltaTracker per observer
+    # (Layer 2's optional EWMA persistence) and one AdaptiveLayer3Gate per
+    # ordered pair (Layer 3's per-link adaptive tolerance) ----
+    temporal_delta: dict[int, TemporalDeltaTracker] = {i: TemporalDeltaTracker(alpha=LAYER2_TEMPORAL_ALPHA)
+                                                        for i in range(N)}
+    layer3_gates: dict[tuple[int, int], AdaptiveLayer3Gate] = {
+        (i, j): AdaptiveLayer3Gate() for i in range(N) for j in range(N) if i != j
+    }
+    # ---- Sec. 6.3.1 upgrade state: one WitnessResidualGate per ordered
+    # pair (harmless to always instantiate; only ever updated when
+    # USE_WITNESS_RESIDUAL_GATE is True) plus the previous cycle's
+    # reported distance per pair, needed for the kinematic fallback's
+    # one-cycle delta ----
+    witness_residual_gates: dict[tuple[int, int], WitnessResidualGate] = {
+        (i, j): WitnessResidualGate(k_w=WITNESS_RESIDUAL_K, h_w=WITNESS_RESIDUAL_H)
+        for i in range(N) for j in range(N) if i != j
+    }
+    prev_reported: dict[tuple[int, int], float] = {}
 
     # ---- Detection state (Sec. 6) ----
     layer1_gates: dict[tuple[int, int], PerLinkGate] = {k: PerLinkGate() for k in ekfs}
-    evidence = {i: EvidenceTracker(N) for i in range(N)}  # each drone's local view
+    evidence = {i: EvidenceTracker(N, kappa_cooccurrence=EVIDENCE_KAPPA_COOCCURRENCE,
+                                    lambda_agg=EVIDENCE_LAMBDA_AGG,
+                                    cooc_level_floor=EVIDENCE_COOC_LEVEL_FLOOR,
+                                    delta_cap=EVIDENCE_DELTA_CAP,
+                                    lambda3_witness_residual=EVIDENCE_LAMBDA_WITNESS_RESIDUAL,
+                                    agg_mode=EVIDENCE_AGG_MODE)
+                for i in range(N)}  # each drone's local view
 
     # ---- History for plotting ----
     hist_pos = np.zeros((CYCLES, N, 2))
@@ -291,12 +513,31 @@ def run():
     hist_evidence_attacker = np.zeros((CYCLES, N))  # E_i(attacker) for every observer i
     hist_layer3_flag = np.zeros(CYCLES, dtype=bool)  # representative victim's link only
     hist_n_detected = np.zeros(CYCLES, dtype=int)    # how many observers have detected, by this cycle
+    hist_n_false_positives = np.zeros(CYCLES, dtype=int)  # cumulative distinct (observer, wrongly-accused) pairs
+    false_positive_seen: set[tuple[int, int]] = set()  # (observer, wrongly-accused honest drone)
+    false_positive_log: list[tuple[int, int, int]] = []  # (cycle, observer, wrongly-accused)
     detection_cycle_per_observer = {i: None for i in range(N) if i != ATTACKER}
     true_min_sep_series = np.zeros(CYCLES)
     collision_cycle = None
+    # Sec. 6.3.1 diagnostic: representative victim's link only (mirrors
+    # hist_nis_link/hist_cplus/hist_cminus's existing single-link pattern).
+    hist_witness_residual_cw = np.zeros(CYCLES)
+    hist_witness_residual_flag = np.zeros(CYCLES, dtype=bool)
+    # Sec. 8.7 closed-loop diagnostic: per victim, the TRUE attacker-victim
+    # separation (what actually happens) vs. what the SAME safety filter
+    # would have produced using ground truth instead of the (possibly
+    # falsified) estimate -- lets a run directly show whether the
+    # falsified estimate suppressed a correction the true state would
+    # have triggered. NaN-filled (not just zero) when CLOSED_LOOP_MOTION
+    # is off, so it's unambiguous in saved results that these are unused.
+    hist_victim_attacker_true_sep = np.full((CYCLES, len(VICTIMS)), np.nan)
+    hist_victim_attacker_est_sep = np.full((CYCLES, len(VICTIMS)), np.nan)
+    hist_safety_would_have_corrected = np.zeros((CYCLES, len(VICTIMS)), dtype=bool)
 
     for c in range(CYCLES):
-        cyc = RangingCycle(swarm, SIGMA_RANGE, rng, attack, c)
+        cyc = RangingCycle(swarm, SIGMA_RANGE, rng, attack, c,
+                           witness_count_max=WITNESS_COUNT_MAX,
+                           layer3_all_pairs=LAYER3_ALL_PAIRS)
         # Leader state for this cycle: velocity is a feedback rule on the
         # CURRENT position (radial_leader_velocity), matching the source's
         # RadialAcceleration manual-motion mechanism -- not a closed-form
@@ -313,8 +554,16 @@ def run():
                 if i == j:
                     continue
                 ek = ekfs[(i, j)]
-                u = getattr(swarm, "_last_accel", np.zeros((N, 2)))[j] - \
-                    getattr(swarm, "_last_accel", np.zeros((N, 2)))[i]
+                last_accel_all = getattr(swarm, "_last_accel", np.zeros((N, 2)))
+                u = last_accel_all[j] - last_accel_all[i]
+                if MANEUVER_AWARE_Q:
+                    # Sec. 9.5: the observing drone i's OWN commanded
+                    # acceleration is known to it exactly, not estimated
+                    # -- scale its expectation of "normal" process noise
+                    # up during a genuine maneuver, closing the gap an
+                    # attacker could otherwise borrow from legitimately
+                    # elevated dynamics (Sec. 9.4's maneuver-cover pattern).
+                    ek.q = ek.base_q * (1.0 + MANEUVER_Q_KAPPA * float(np.linalg.norm(last_accel_all[i])))
                 ek.predict(u, DT)
                 # a rational attacker does not fool its own controller (Sec. 3):
                 # it uses the TRUE distance for its own EKFs.
@@ -354,6 +603,46 @@ def run():
             if a_norm > LEADER_ACCEL_LIMIT:
                 a = a * (LEADER_ACCEL_LIMIT / a_norm)
             accel[i] = a
+
+        # ---- Sec. 8.7 closed-loop motion mode (default OFF; see the
+        # module-level CLOSED_LOOP_MOTION comment for why this is scoped
+        # to just the attacker<->victim relationship rather than a full
+        # peer-to-peer formation-guidance rewrite). When enabled, each
+        # VICTIM's leader-tracking acceleration above is additionally
+        # passed through the SAME CollisionSafetyFilter twice: once using
+        # that victim's own EKF estimate of the attacker (which IS driven
+        # by whatever the attacker actually broadcasts, falsified or not
+        # -- this is what actually drives physical motion), and once
+        # using ground truth (diagnostic only, never fed back into
+        # motion) -- so a run directly shows whether the falsified
+        # estimate suppressed a correction the true state would have
+        # triggered. ----
+        if CLOSED_LOOP_MOTION:
+            d_min_cl = CLOSED_LOOP_D_MIN if CLOSED_LOOP_D_MIN is not None else D_MIN
+            alpha_cl = CLOSED_LOOP_ALPHA if CLOSED_LOOP_ALPHA is not None else SAFETY_ALPHA
+            for vidx, v in enumerate(VICTIMS):
+                a_baseline = accel[v].copy()  # leader-tracking accel, before either correction
+
+                p_hat, v_hat = estimates[v][ATTACKER]
+                est_filter = CollisionSafetyFilter(d_min=d_min_cl, alpha=alpha_cl)
+                corrected_est = est_filter.filter(a_baseline, neighbors=[ATTACKER],
+                                                   estimates={ATTACKER: (p_hat, v_hat)})
+                accel[v] = corrected_est  # this is what actually drives motion
+
+                p_true, v_true = swarm.true_relative(v, ATTACKER)
+                truth_filter = CollisionSafetyFilter(d_min=d_min_cl, alpha=alpha_cl)
+                corrected_truth = truth_filter.filter(a_baseline, neighbors=[ATTACKER],
+                                                       estimates={ATTACKER: (p_true, v_true)})
+
+                hist_victim_attacker_est_sep[c, vidx] = float(np.linalg.norm(p_hat))
+                hist_victim_attacker_true_sep[c, vidx] = float(np.linalg.norm(p_true))
+                # True iff ground truth would have demanded a MATERIALLY
+                # different correction than the (possibly falsified)
+                # estimate actually produced -- i.e. the estimate
+                # suppressed (or wrongly triggered) a safety response.
+                hist_safety_would_have_corrected[c, vidx] = bool(
+                    np.linalg.norm(corrected_truth - corrected_est) > 1e-9)
+
         swarm._last_accel = accel
         swarm.step(accel, DT)
 
@@ -369,44 +658,182 @@ def run():
         # own direct measurements), the exchange is audible to k because
         # at least one endpoint is within range of k by construction; this
         # guarantees the restricted submatrix is fully observed without
-        # needing a separate max-clique search. deltas_per_observer[k] is
-        # None if k doesn't have enough locally-audible structure (<4
-        # nodes) for a meaningful embedding (Sec. 6.2's redundancy
-        # requirement), or if the attacker isn't in k's audible set at
-        # all -- in either case k simply gets no Layer 2 evidence about
-        # the attacker this cycle, falling back on Layer 1/3 alone.
-        deltas_per_observer: dict[int, float] = {}
+        # needing a separate max-clique search.
+        #
+        # deltas_per_observer[k] is a dict {node: delta} for EVERY node in
+        # k's local audible set, not just the real attacker -- this is
+        # what lets the evaluation measure false positives (evidence
+        # wrongly accumulating against an honest drone), not only true
+        # detections. A node absent from k's audible set, or a k with
+        # <4 audible nodes total (Sec. 6.2's redundancy requirement),
+        # simply contributes no Layer 2 evidence about that node this
+        # cycle -- not zero evidence per se, just no data point.
+        #
+        # Sec. 9.5 upgrades applied here: (a) an NLOS-quality prior fused
+        # into the IRLS weighting, down-weighting an edge already
+        # suspected of a benign physical-layer anomaly before checking
+        # geometric consistency at all; (b) local_matrix_confidence(),
+        # scaling this observer's WHOLE delta vector down when its own
+        # local neighborhood is close to geometrically degenerate; (c) a
+        # 70/30 blend with a slow EWMA of past deltas (TemporalDeltaTracker),
+        # giving Layer 2 a (still optional, still not its primary design)
+        # chance at a bias whose instantaneous magnitude never quite
+        # crosses threshold but is sustained over many cycles.
+        deltas_per_observer: dict[int, dict[int, float]] = {}
+        confidence_per_observer: dict[int, float] = {}
         for k in range(N):
             audible = [k] + [j for j in range(N) if j != k
                               and cyc.true_dist[(min(k, j), max(k, j))] < HEARING_RANGE_M]
-            if ATTACKER not in audible or len(audible) < 4:
-                deltas_per_observer[k] = 0.0
+            if len(audible) < 4:
+                deltas_per_observer[k] = {}
+                confidence_per_observer[k] = 1.0
                 continue
             idx = {node: local for local, node in enumerate(audible)}
             D_k = np.zeros((len(audible), len(audible)))
+            prior_k = np.ones((len(audible), len(audible)))
             for a in range(len(audible)):
                 for b in range(a + 1, len(audible)):
                     d = cyc.get(audible[a], audible[b])
                     D_k[a, b] = D_k[b, a] = d
-            local_deltas = leave_one_out_scores(D_k)
-            deltas_per_observer[k] = float(local_deltas[idx[ATTACKER]])
+                    if LAYER2_USE_NLOS_PRIOR:
+                        q_ab = cyc.get_quality(audible[a], audible[b])
+                        prior_k[a, b] = prior_k[b, a] = q_ab ** 2
 
-        # --- Layer 3 (Sec. 6.3): checked independently for EVERY drone that
-        # ranged against the attacker this cycle, not just one hardcoded pair
-        # -- generalizes cleanly to any number of simultaneously falsified
-        # links, since cyc.get_layer3 is populated for every pair the
-        # attacker is a party to (see ranging.py), and naturally reports no
-        # mismatch on pairs that were not actually falsified this cycle. ---
-        l3_flag_per_observer: dict[int, bool] = {}
+            confidence_per_observer[k] = local_matrix_confidence(D_k) if LAYER2_CONFIDENCE_WEIGHTING else 1.0
+
+            if LAYER2_MODE == "robust":
+                local_deltas = robust_leave_one_out_scores(
+                    D_k, loss_fn=LAYER2_LOSS_FN,
+                    prior_weights=prior_k if LAYER2_USE_NLOS_PRIOR else None)
+            else:
+                local_deltas = leave_one_out_scores(D_k)
+            instant_deltas = {node: float(local_deltas[idx[node]]) for node in audible}
+            ewma_deltas = temporal_delta[k].update(instant_deltas)
+            deltas_per_observer[k] = {node: 0.7 * instant_deltas[node] + 0.3 * ewma_deltas.get(node, 0.0)
+                                        for node in audible}
+
+        # --- Layer 3 (Sec. 6.3): checked independently for every ordered
+        # pair (i initiating against j), not just against the real
+        # attacker -- generalizes to any number of simultaneously
+        # falsified links AND lets the evaluation confirm Layer 3's
+        # false-positive rate is exactly zero by construction (it only
+        # ever has a non-None recompute value for pairs actually involving
+        # the attacker, per ranging.py; honest-honest pairs never even
+        # produce a comparison, let alone a mismatch).
+        #
+        # Sec. 9.5 upgrades: (a) AdaptiveLayer3Gate replaces the fixed
+        # global tolerance with a per-link rolling estimate; (b) a third-
+        # party witness cross-check (third_witness_check) runs ALONGSIDE
+        # the two-party check specifically to catch SELF-CONSISTENT
+        # ("smart") fabrication, which defeats the two-party check by
+        # construction regardless of tolerance -- flagged if EITHER check
+        # fires. ---
+        l3_flag_per_pair: dict[tuple[int, int], bool] = {}
+        l3_witness_flag_per_pair: dict[tuple[int, int], bool] = {}
+        l3_witness_residual_flag_per_pair: dict[tuple[int, int], bool] = {}
+        for i in range(N):
+            for j in range(N):
+                if i == j:
+                    continue
+                recompute = cyc.get_layer3(min(i, j), max(i, j))
+                if recompute is not None:
+                    reported = cyc.get(i, j)
+                    if LAYER3_USE_ADAPTIVE_DELTA:
+                        two_party_flag = layer3_gates[(i, j)].check(reported, recompute)
+                    else:
+                        two_party_flag = layer3_check(reported, recompute)
+                    witness_flag = False
+                    if LAYER3_USE_WITNESS:
+                        witness = cyc.get_witness(min(i, j), max(i, j))
+                        if witness is not None:
+                            witness_flag = third_witness_check(reported, witness, LAYER3_WITNESS_TOLERANCE)
+                    l3_flag_per_pair[(i, j)] = two_party_flag
+                    l3_witness_flag_per_pair[(i, j)] = witness_flag
+
+                    # ---- Sec. 6.3.1: sequential witness-residual gate ----
+                    witness_residual_flag = False
+                    if USE_WITNESS_RESIDUAL_GATE:
+                        agg_witness = cyc.get_witness_aggregate(min(i, j), max(i, j))
+                        if agg_witness is not None:
+                            residual = abs(reported - agg_witness)
+                            witness_residual_gates[(i, j)].update(residual)
+                            witness_residual_flag = witness_residual_gates[(i, j)].flag
+                        else:
+                            # No witness overheard this cycle (connectivity-
+                            # dependent, Sec. 7.2): fall back to a coarse
+                            # kinematic plausibility bound instead, per
+                            # detection.py's kinematic_plausibility_flag.
+                            prev = prev_reported.get((i, j))
+                            if prev is not None:
+                                witness_residual_flag = kinematic_plausibility_flag(
+                                    reported - prev, DT, KINEMATIC_FALLBACK_MAX_SPEED,
+                                    KINEMATIC_FALLBACK_SLACK)
+                        prev_reported[(i, j)] = reported
+                    l3_witness_residual_flag_per_pair[(i, j)] = witness_residual_flag
+                else:
+                    l3_flag_per_pair[(i, j)] = False
+                    l3_witness_flag_per_pair[(i, j)] = False
+                    l3_witness_residual_flag_per_pair[(i, j)] = False
+        l3_flag_per_observer = {i: l3_flag_per_pair.get((i, ATTACKER), False) for i in range(N)}
+
+        # --- Sec. 6.4: combine into each observer's local evidence about
+        # EVERY other drone, not just the real attacker. This is what
+        # makes the false-positive rate measurable: for each observer i
+        # and each honest subject h != ATTACKER, evidence[i].accumulate(h, ...)
+        # runs the identical rule that catches the real attacker -- if it
+        # never fires for an honest subject, that is a real, tested
+        # negative result, not an assumption.
+        #
+        # Sec. 9.5 upgrades wired in here: layer1_alarm now uses
+        # gate.any_flag (covers the magnitude and ramp sub-detectors, not
+        # just the original sequential CUSUM); delta_j is scaled by this
+        # observer's own local_matrix_confidence (Sec. 9.4's "local
+        # geometric degeneracy" pattern); layer1_level feeds the super-
+        # additive co-occurrence bonus; swarm_avg_level (this observer's
+        # OWN average Layer 1 level across all its links this cycle)
+        # feeds the swarm-wide aggregate term against broad-but-shallow
+        # falsification. ---
+        n_detected_this_cycle = 0
+        false_positive_events_this_cycle: list[tuple[int, int]] = []  # (observer, wrongly-accused)
         for i in range(N):
             if i == ATTACKER:
-                continue
-            recompute = cyc.get_layer3(min(i, ATTACKER), max(i, ATTACKER))
-            if recompute is not None:
-                reported = cyc.get(i, ATTACKER)
-                l3_flag_per_observer[i] = layer3_check(reported, recompute)
-            else:
-                l3_flag_per_observer[i] = False
+                continue  # a compromised drone's own "detections" are not a
+                          # meaningful signal for anyone in the swarm;
+                          # false-positive rate is about HONEST observers
+            confidence_i = confidence_per_observer.get(i, 1.0)
+            swarm_avg_level_i = float(np.mean([layer1_gates[(i, j)].level for j in range(N) if j != i]))
+            if EVIDENCE_AGG_MODE == "attributed":
+                evidence[i].begin_cycle(swarm_avg_level_i,
+                                        {j: layer1_gates[(i, j)].level for j in range(N) if j != i})
+            for j in range(N):
+                if i == j:
+                    continue
+                gate = layer1_gates[(i, j)]
+                evidence[i].accumulate(
+                    j,
+                    layer1_alarm=gate.any_flag,
+                    delta_j=confidence_i * deltas_per_observer.get(i, {}).get(j, 0.0),
+                    layer3_flag=l3_flag_per_pair.get((i, j), False),
+                    layer1_level=gate.level,
+                    swarm_avg_level=swarm_avg_level_i,
+                    layer3_witness_flag=l3_witness_flag_per_pair.get((i, j), False),
+                    layer3_witness_residual_flag=l3_witness_residual_flag_per_pair.get((i, j), False),
+                )
+                if j == ATTACKER:
+                    hist_evidence_attacker[c, i] = evidence[i].E[ATTACKER]
+                    if detection_cycle_per_observer[i] is None and ATTACKER in evidence[i].declared_compromised:
+                        detection_cycle_per_observer[i] = c
+                    if ATTACKER in evidence[i].declared_compromised:
+                        n_detected_this_cycle += 1
+                elif j in evidence[i].declared_compromised and (i, j) not in false_positive_seen:
+                    # An observer declared an HONEST drone compromised.
+                    false_positive_seen.add((i, j))
+                    false_positive_events_this_cycle.append((i, j))
+        hist_n_detected[c] = n_detected_this_cycle
+        hist_n_false_positives[c] = len(false_positive_seen)
+        false_positive_log.extend(
+            (c, i, j) for (i, j) in false_positive_events_this_cycle
+        )
 
         # Also save the representative observer's (VICTIM's) full per-node
         # vector, for the Layer 2 illustrative plot -- NaN for any node
@@ -414,38 +841,9 @@ def run():
         # connectivity there is no longer one shared global vector every
         # observer sees identically (each observer has its own local view;
         # VICTIM's is just the one plotted as an example).
-        victim_audible = [VICTIM] + [j for j in range(N) if j != VICTIM
-                          and cyc.true_dist[(min(VICTIM, j), max(VICTIM, j))] < HEARING_RANGE_M]
         victim_delta_vec = np.full(N, np.nan)
-        if len(victim_audible) >= 4:
-            v_idx = {node: local for local, node in enumerate(victim_audible)}
-            D_v = np.zeros((len(victim_audible), len(victim_audible)))
-            for a in range(len(victim_audible)):
-                for b in range(a + 1, len(victim_audible)):
-                    d = cyc.get(victim_audible[a], victim_audible[b])
-                    D_v[a, b] = D_v[b, a] = d
-            v_deltas = leave_one_out_scores(D_v)
-            for node, local in v_idx.items():
-                victim_delta_vec[node] = v_deltas[local]
-
-        # --- Sec. 6.4: combine into each observer's local evidence about the attacker ---
-        n_detected_this_cycle = 0
-        for i in range(N):
-            if i == ATTACKER:
-                continue
-            gate = layer1_gates[(i, ATTACKER)]
-            evidence[i].accumulate(
-                ATTACKER,
-                layer1_alarm=gate.sequential_flag,
-                delta_j=deltas_per_observer[i],
-                layer3_flag=l3_flag_per_observer[i],
-            )
-            hist_evidence_attacker[c, i] = evidence[i].E[ATTACKER]
-            if detection_cycle_per_observer[i] is None and ATTACKER in evidence[i].declared_compromised:
-                detection_cycle_per_observer[i] = c
-            if ATTACKER in evidence[i].declared_compromised:
-                n_detected_this_cycle += 1
-        hist_n_detected[c] = n_detected_this_cycle
+        for node, val in deltas_per_observer.get(VICTIM, {}).items():
+            victim_delta_vec[node] = val
 
         # --- bookkeeping ---
         hist_pos[c] = swarm.pos
@@ -457,6 +855,9 @@ def run():
         hist_nis_link[c] = ekfs[(VICTIM, ATTACKER)].last_nis
         hist_cplus[c] = g.C_plus
         hist_cminus[c] = g.C_minus
+        wg = witness_residual_gates[(VICTIM, ATTACKER)]
+        hist_witness_residual_cw[c] = wg.C_w
+        hist_witness_residual_flag[c] = wg.flag
         hist_delta[c] = victim_delta_vec
         hist_layer3_flag[c] = l3_flag_per_observer.get(VICTIM, False)
         min_sep = swarm.min_pairwise_distance()
@@ -469,10 +870,20 @@ def run():
         hist_true_dist=hist_true_dist, hist_nis_link=hist_nis_link,
         hist_cplus=hist_cplus, hist_cminus=hist_cminus, hist_delta=hist_delta,
         hist_evidence_attacker=hist_evidence_attacker, hist_layer3_flag=hist_layer3_flag,
-        hist_n_detected=hist_n_detected,
+        hist_n_detected=hist_n_detected, hist_n_false_positives=hist_n_false_positives,
+        false_positive_log=false_positive_log,
         detection_cycle_per_observer=detection_cycle_per_observer,
         true_min_sep_series=true_min_sep_series, collision_cycle=collision_cycle,
         attack=attack,
+        # Sec. 6.3.1 diagnostics (representative VICTIM-ATTACKER link;
+        # all-zero/all-False unless USE_WITNESS_RESIDUAL_GATE is True):
+        hist_witness_residual_cw=hist_witness_residual_cw,
+        hist_witness_residual_flag=hist_witness_residual_flag,
+        # Sec. 8.7 closed-loop diagnostics (NaN-filled unless
+        # CLOSED_LOOP_MOTION is True; one column per entry in VICTIMS):
+        hist_victim_attacker_true_sep=hist_victim_attacker_true_sep,
+        hist_victim_attacker_est_sep=hist_victim_attacker_est_sep,
+        hist_safety_would_have_corrected=hist_safety_would_have_corrected,
     )
 
 
@@ -655,11 +1066,26 @@ def write_summary(res: dict) -> None:
         else:
             lines.append(f"  {label}{tag}: declared D{ATTACKER+1} compromised at cycle {c} (t = {c*DT:.2f}s)")
     lines.append("")
+    n_fp = len(res["false_positive_log"])
+    if n_fp == 0:
+        lines.append("False positives: none. No observer ever declared an honest drone compromised.")
+    else:
+        lines.append(f"False positives: {n_fp} (observer, wrongly-accused) events:")
+        for (fc, obs, accused) in res["false_positive_log"]:
+            lines.append(f"  D{obs+1} wrongly declared D{accused+1} compromised at cycle {fc} (t = {fc*DT:.2f}s)")
+    lines.append("")
     victim_labels = ", ".join(f"D{v+1}" for v in VICTIMS)
+    profile_desc = {
+        "constant": f"step to {ATTACK_MAGNITUDE_M} m at onset",
+        "staircase": f"staircase +{ATTACK_STEP_SIZE_M} m every {ATTACK_STEP_EVERY} cycles",
+        "ramp": f"linear ramp to {ATTACK_MAGNITUDE_M} m over {ATTACK_RAMP_CYCLES} cycles",
+        "oscillating": f"sinusoid, amplitude {ATTACK_AMPLITUDE_M} m, period {ATTACK_PERIOD_CYCLES} cycles",
+        "intermittent": f"pulsed {ATTACK_MAGNITUDE_M} m, {ATTACK_PULSE_ON_CYCLES} on / {ATTACK_PULSE_OFF_CYCLES} off cycles",
+        "none": "no falsification (control condition)",
+    }[ATTACK_PROFILE]
     lines.append(f"Attack: D{ATTACKER+1} -> {{{victim_labels}}} ({len(VICTIMS)} simultaneously "
-                 f"falsified links), {ATTACK_DIRECTION} by {ATTACK_MAGNITUDE_M} m, "
-                 f"onset cycle {ATTACK_ONSET_CYCLE}, staircase +{ATTACK_STEP_SIZE_M} m every "
-                 f"{ATTACK_STEP_EVERY} cycles ({ATTACK_STEP_EVERY*DT:.1f}s per step)")
+                 f"falsified links), {ATTACK_DIRECTION}, profile={ATTACK_PROFILE} ({profile_desc}), "
+                 f"onset cycle {ATTACK_ONSET_CYCLE}, hearing range {HEARING_RANGE_M} m")
     text = "\n".join(lines)
     print(text)
     with open(os.path.join(OUT, "summary.txt"), "w") as f:

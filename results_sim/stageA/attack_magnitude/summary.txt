@@ -1,0 +1,15 @@
+=== Sweep: attack_magnitude (ATTACK_STEP_SIZE_M) ===
+
+Fixed parameters: N=15, victims=3, hearing_range=12.0m, profile=staircase (magnitude swept independent of shape/duty-cycle)
+Seeds per point: 20 
+Git commit: 9ce02fe
+
+| ATTACK_STEP_SIZE_M | coverage (mean +/- 95% CI) | mean_detect_time_s | false positives (mean) |
+|---|---|---|---|
+| 0.3 | 0.62 +/- 0.04 | 24.27 | 12.2 |
+| 0.6 | 0.65 +/- 0.04 | 23.02 | 17.2 |
+| 1.2 | 0.67 +/- 0.03 | 22.47 | 18.6 |
+| 2.0 | 0.67 +/- 0.03 | 22.15 | 18.9 |
+| 3.0 | 0.67 +/- 0.03 | 21.92 | 19.3 |
+
+Finding: coverage ranges from 0.62 (at ATTACK_STEP_SIZE_M=0.3) to 0.67 (at ATTACK_STEP_SIZE_M=2.0) across the swept range. False positives were observed in 5/5 configurations tested.

@@ -1,0 +1,2 @@
+{"attack": {"attacker": 1, "victims": [0, 4], "modes": ["report"], "profile": "staircase",
+            "onset_s": 18.0, "step_m": 0.3, "step_every_s": 1.0, "max_m": 1.5}}

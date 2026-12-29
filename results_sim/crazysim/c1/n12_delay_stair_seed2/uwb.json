@@ -1,0 +1,1 @@
+{"clock_ppm": "uniform:10", "trace_frames": true, "trace_out": "results_sim/crazysim/c1/n12_delay_stair_seed2/trace.jsonl", "attack": {"attacker": 1, "onset_s": 25.0, "modes": ["delay_resp"], "victims": [0, 7, 8, 9, 10], "profile": "staircase", "step_m": 0.3, "step_every_s": 1.0, "max_m": 1.5}}

@@ -1,0 +1,44 @@
+{
+  "sweep_name": "attack_profile",
+  "param_name": "ATTACK_PROFILE",
+  "param_values": [
+    "none",
+    "constant",
+    "staircase",
+    "ramp",
+    "oscillating",
+    "intermittent"
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "seeds_per_point": 10,
+  "fixed_parameters": "N=15, victims=3, hearing_range=12.0m ('none' is a no-attack control condition for false-positive rate). Plotting BYSTANDER-only coverage/time: victims get near-instant Layer-3 detection regardless of profile shape, which would otherwise mask the profile-dependent effect this sweep exists to show (bystanders have no direct falsified link, so only Layers 1/2 -- which ARE shape-sensitive -- can catch anything for them).",
+  "git_commit": "9ce02fe",
+  "generated_at": "2026-10-26T18:04:40",
+  "elapsed_seconds": -585.9,
+  "demonstration_scale": true,
+  "cycles": 250,
+  "attack_onset_cycle": 60,
+  "dt_s": 0.15,
+  "uncommitted_py_diff_sha256": null,
+  "python": "3.13.17",
+  "numpy": "2.5.4",
+  "paper_mode": false,
+  "stageA_switches": {
+    "LAYER3_ALL_PAIRS": true,
+    "EVIDENCE_AGG_MODE": "attributed",
+    "WITNESS_RESIDUAL_K": 0.7,
+    "WITNESS_RESIDUAL_H": 4.0
+  },
+  "latency_definition": "*_latency_cycles = declaration cycle - ATTACK_ONSET_CYCLE; *_detect_time_s fields keep the snapshot definition (absolute cycle * DT)"
+}

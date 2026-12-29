@@ -1,0 +1,223 @@
+max soft increment in one cycle, no attack 0.4466207057931742
+glitch ('one', 'old') 1.0000 ± 0.0000
+glitch ('base', 'old') 0.0066 ± 0.0028
+glitch ('one', ('new', 2)) 0.0044 ± 0.0023
+glitch ('base', ('new', 2)) 0.0044 ± 0.0023
+glitch ('one', ('new', 5)) 0.0044 ± 0.0023
+glitch ('base', ('new', 5)) 0.0044 ± 0.0023
+glitch ('one', ('new', 10)) 0.0044 ± 0.0023
+glitch ('base', ('new', 10)) 0.0044 ± 0.0023
+glitch ('one', ('new', 20)) 0.0044 ± 0.0023
+glitch ('base', ('new', 20)) 0.0044 ± 0.0023
+glitch ('one', ('new', None)) 0.0066 ± 0.0028
+glitch ('base', ('new', None)) 0.0044 ± 0.0023
+glitch (0.0001, 'old') 0.0343 ± 0.0053
+glitch (0.0001, ('new', 2)) 0.0044 ± 0.0023
+glitch (0.0001, ('new', 5)) 0.0044 ± 0.0023
+glitch (0.0001, ('new', 10)) 0.0044 ± 0.0023
+glitch (0.0001, ('new', 20)) 0.0049 ± 0.0023
+glitch (0.0001, ('new', None)) 0.0055 ± 0.0022
+glitch (0.001, 'old') 0.2299 ± 0.0138
+glitch (0.001, ('new', 2)) 0.0047 ± 0.0022
+glitch (0.001, ('new', 5)) 0.0052 ± 0.0024
+glitch (0.001, ('new', 10)) 0.0063 ± 0.0025
+glitch (0.001, ('new', 20)) 0.0107 ± 0.0035
+glitch (0.001, ('new', None)) 0.0368 ± 0.0072
+glitch (0.01, 'old') 0.9212 ± 0.0073
+glitch (0.01, ('new', 2)) 0.0475 ± 0.0084
+glitch (0.01, ('new', 5)) 0.1102 ± 0.0131
+glitch (0.01, ('new', 10)) 0.1904 ± 0.0184
+glitch (0.01, ('new', 20)) 0.3126 ± 0.0191
+glitch (0.01, ('new', None)) 0.7239 ± 0.0141
+('fict', 6.0) (1, 'mean', 'indep', 0, 'old') cov 0.536 ± 0.043 vlat 139 fp 0.80
+('fict', 6.0) (1, 'mean', 'indep', 0, ('new', 10)) cov 0.464 ± 0.048 vlat 150 fp 0.40
+('fict', 6.0) (1, 'mean', 'indep', 1, 'old') cov 0.829 ± 0.063 vlat 93 fp 0.80
+('fict', 6.0) (1, 'mean', 'indep', 1, ('new', 10)) cov 0.821 ± 0.056 vlat 90 fp 0.40
+('fict', 6.0) (1, 'mean', 'dep', 0, 'old') cov 1.000 ± 0.000 vlat 106 fp 0.80
+('fict', 6.0) (1, 'mean', 'dep', 0, ('new', 10)) cov 0.971 ± 0.023 vlat 120 fp 0.40
+('fict', 6.0) (1, 'mean', 'dep', 1, 'old') cov 1.000 ± 0.000 vlat 72 fp 0.80
+('fict', 6.0) (1, 'mean', 'dep', 1, ('new', 10)) cov 1.000 ± 0.000 vlat 73 fp 0.40
+('fict', 6.0) (5, 'mean', 'indep', 0, 'old') cov 0.443 ± 0.041 vlat 151 fp 0.80
+('fict', 6.0) (5, 'mean', 'indep', 0, ('new', 10)) cov 0.400 ± 0.037 vlat 157 fp 0.40
+('fict', 6.0) (5, 'mean', 'indep', 1, 'old') cov 0.793 ± 0.057 vlat 87 fp 0.80
+('fict', 6.0) (5, 'mean', 'indep', 1, ('new', 10)) cov 0.793 ± 0.057 vlat 87 fp 0.40
+('fict', 6.0) (5, 'mean', 'dep', 0, 'old') cov 0.836 ± 0.047 vlat 124 fp 0.80
+('fict', 6.0) (5, 'mean', 'dep', 0, ('new', 10)) cov 0.686 ± 0.037 vlat 132 fp 0.40
+('fict', 6.0) (5, 'mean', 'dep', 1, 'old') cov 0.971 ± 0.031 vlat 88 fp 0.80
+('fict', 6.0) (5, 'mean', 'dep', 1, ('new', 10)) cov 0.971 ± 0.031 vlat 90 fp 0.40
+('fict', 6.0) ('nowit', 'old') cov 0.000 ± 0.000 vlat nan fp 0.80
+('fict', 6.0) ('nowit', ('new', 10)) cov 0.000 ± 0.000 vlat nan fp 0.40
+('fict', 9.0) (1, 'mean', 'indep', 0, 'old') cov 0.536 ± 0.043 vlat 139 fp 0.80
+('fict', 9.0) (1, 'mean', 'indep', 0, ('new', 10)) cov 0.464 ± 0.048 vlat 150 fp 0.40
+('fict', 9.0) (1, 'mean', 'indep', 1, 'old') cov 0.829 ± 0.063 vlat 93 fp 0.80
+('fict', 9.0) (1, 'mean', 'indep', 1, ('new', 10)) cov 0.821 ± 0.056 vlat 89 fp 0.40
+('fict', 9.0) (1, 'mean', 'dep', 0, 'old') cov 1.000 ± 0.000 vlat 106 fp 0.80
+('fict', 9.0) (1, 'mean', 'dep', 0, ('new', 10)) cov 0.971 ± 0.023 vlat 120 fp 0.40
+('fict', 9.0) (1, 'mean', 'dep', 1, 'old') cov 1.000 ± 0.000 vlat 72 fp 0.80
+('fict', 9.0) (1, 'mean', 'dep', 1, ('new', 10)) cov 1.000 ± 0.000 vlat 73 fp 0.40
+('fict', 9.0) (5, 'mean', 'indep', 0, 'old') cov 0.443 ± 0.041 vlat 151 fp 0.80
+('fict', 9.0) (5, 'mean', 'indep', 0, ('new', 10)) cov 0.400 ± 0.037 vlat 157 fp 0.40
+('fict', 9.0) (5, 'mean', 'indep', 1, 'old') cov 0.793 ± 0.057 vlat 87 fp 0.80
+('fict', 9.0) (5, 'mean', 'indep', 1, ('new', 10)) cov 0.793 ± 0.057 vlat 87 fp 0.40
+('fict', 9.0) (5, 'mean', 'dep', 0, 'old') cov 0.836 ± 0.047 vlat 124 fp 0.80
+('fict', 9.0) (5, 'mean', 'dep', 0, ('new', 10)) cov 0.686 ± 0.037 vlat 132 fp 0.40
+('fict', 9.0) (5, 'mean', 'dep', 1, 'old') cov 0.971 ± 0.031 vlat 88 fp 0.80
+('fict', 9.0) (5, 'mean', 'dep', 1, ('new', 10)) cov 0.971 ± 0.031 vlat 90 fp 0.40
+('fict', 9.0) ('nowit', 'old') cov 0.000 ± 0.000 vlat nan fp 0.80
+('fict', 9.0) ('nowit', ('new', 10)) cov 0.000 ± 0.000 vlat nan fp 0.40
+('fict', 12.0) (1, 'mean', 'indep', 0, 'old') cov 0.536 ± 0.043 vlat 139 fp 0.90
+('fict', 12.0) (1, 'mean', 'indep', 0, ('new', 10)) cov 0.464 ± 0.048 vlat 150 fp 0.50
+('fict', 12.0) (1, 'mean', 'indep', 1, 'old') cov 0.829 ± 0.063 vlat 93 fp 0.90
+('fict', 12.0) (1, 'mean', 'indep', 1, ('new', 10)) cov 0.821 ± 0.056 vlat 89 fp 0.50
+('fict', 12.0) (1, 'mean', 'dep', 0, 'old') cov 1.000 ± 0.000 vlat 106 fp 0.90
+('fict', 12.0) (1, 'mean', 'dep', 0, ('new', 10)) cov 0.971 ± 0.023 vlat 120 fp 0.50
+('fict', 12.0) (1, 'mean', 'dep', 1, 'old') cov 1.000 ± 0.000 vlat 72 fp 0.90
+('fict', 12.0) (1, 'mean', 'dep', 1, ('new', 10)) cov 1.000 ± 0.000 vlat 73 fp 0.50
+('fict', 12.0) (5, 'mean', 'indep', 0, 'old') cov 0.443 ± 0.041 vlat 151 fp 0.90
+('fict', 12.0) (5, 'mean', 'indep', 0, ('new', 10)) cov 0.400 ± 0.037 vlat 157 fp 0.50
+('fict', 12.0) (5, 'mean', 'indep', 1, 'old') cov 0.793 ± 0.057 vlat 86 fp 0.90
+('fict', 12.0) (5, 'mean', 'indep', 1, ('new', 10)) cov 0.793 ± 0.057 vlat 87 fp 0.50
+('fict', 12.0) (5, 'mean', 'dep', 0, 'old') cov 0.836 ± 0.047 vlat 124 fp 0.90
+('fict', 12.0) (5, 'mean', 'dep', 0, ('new', 10)) cov 0.686 ± 0.037 vlat 132 fp 0.50
+('fict', 12.0) (5, 'mean', 'dep', 1, 'old') cov 0.971 ± 0.031 vlat 87 fp 0.90
+('fict', 12.0) (5, 'mean', 'dep', 1, ('new', 10)) cov 0.971 ± 0.031 vlat 89 fp 0.50
+('fict', 12.0) ('nowit', 'old') cov 0.000 ± 0.000 vlat nan fp 0.90
+('fict', 12.0) ('nowit', ('new', 10)) cov 0.000 ± 0.000 vlat nan fp 0.50
+('fict', 18.0) (1, 'mean', 'indep', 0, 'old') cov 0.536 ± 0.043 vlat 139 fp 1.00
+('fict', 18.0) (1, 'mean', 'indep', 0, ('new', 10)) cov 0.464 ± 0.048 vlat 150 fp 0.60
+('fict', 18.0) (1, 'mean', 'indep', 1, 'old') cov 0.829 ± 0.063 vlat 93 fp 1.00
+('fict', 18.0) (1, 'mean', 'indep', 1, ('new', 10)) cov 0.821 ± 0.056 vlat 89 fp 0.60
+('fict', 18.0) (1, 'mean', 'dep', 0, 'old') cov 1.000 ± 0.000 vlat 106 fp 1.00
+('fict', 18.0) (1, 'mean', 'dep', 0, ('new', 10)) cov 0.971 ± 0.023 vlat 120 fp 0.60
+('fict', 18.0) (1, 'mean', 'dep', 1, 'old') cov 1.000 ± 0.000 vlat 72 fp 1.00
+('fict', 18.0) (1, 'mean', 'dep', 1, ('new', 10)) cov 1.000 ± 0.000 vlat 73 fp 0.60
+('fict', 18.0) (5, 'mean', 'indep', 0, 'old') cov 0.443 ± 0.041 vlat 151 fp 1.00
+('fict', 18.0) (5, 'mean', 'indep', 0, ('new', 10)) cov 0.400 ± 0.037 vlat 157 fp 0.60
+('fict', 18.0) (5, 'mean', 'indep', 1, 'old') cov 0.793 ± 0.057 vlat 86 fp 1.00
+('fict', 18.0) (5, 'mean', 'indep', 1, ('new', 10)) cov 0.793 ± 0.057 vlat 87 fp 0.60
+('fict', 18.0) (5, 'mean', 'dep', 0, 'old') cov 0.836 ± 0.047 vlat 124 fp 1.00
+('fict', 18.0) (5, 'mean', 'dep', 0, ('new', 10)) cov 0.686 ± 0.037 vlat 132 fp 0.60
+('fict', 18.0) (5, 'mean', 'dep', 1, 'old') cov 0.971 ± 0.031 vlat 87 fp 1.00
+('fict', 18.0) (5, 'mean', 'dep', 1, ('new', 10)) cov 0.971 ± 0.031 vlat 89 fp 0.60
+('fict', 18.0) ('nowit', 'old') cov 0.000 ± 0.000 vlat nan fp 1.00
+('fict', 18.0) ('nowit', ('new', 10)) cov 0.000 ± 0.000 vlat nan fp 0.60
+('fict', 25.0) (1, 'mean', 'indep', 0, 'old') cov 0.536 ± 0.043 vlat 139 fp 1.10
+('fict', 25.0) (1, 'mean', 'indep', 0, ('new', 10)) cov 0.479 ± 0.042 vlat 150 fp 0.70
+('fict', 25.0) (1, 'mean', 'indep', 1, 'old') cov 0.829 ± 0.063 vlat 93 fp 1.10
+('fict', 25.0) (1, 'mean', 'indep', 1, ('new', 10)) cov 0.821 ± 0.056 vlat 89 fp 0.70
+('fict', 25.0) (1, 'mean', 'dep', 0, 'old') cov 1.000 ± 0.000 vlat 106 fp 1.10
+('fict', 25.0) (1, 'mean', 'dep', 0, ('new', 10)) cov 0.971 ± 0.023 vlat 120 fp 0.70
+('fict', 25.0) (1, 'mean', 'dep', 1, 'old') cov 1.000 ± 0.000 vlat 72 fp 1.10
+('fict', 25.0) (1, 'mean', 'dep', 1, ('new', 10)) cov 1.000 ± 0.000 vlat 73 fp 0.70
+('fict', 25.0) (5, 'mean', 'indep', 0, 'old') cov 0.443 ± 0.041 vlat 151 fp 1.10
+('fict', 25.0) (5, 'mean', 'indep', 0, ('new', 10)) cov 0.400 ± 0.037 vlat 157 fp 0.70
+('fict', 25.0) (5, 'mean', 'indep', 1, 'old') cov 0.793 ± 0.057 vlat 86 fp 1.10
+('fict', 25.0) (5, 'mean', 'indep', 1, ('new', 10)) cov 0.793 ± 0.057 vlat 87 fp 0.70
+('fict', 25.0) (5, 'mean', 'dep', 0, 'old') cov 0.843 ± 0.054 vlat 124 fp 1.10
+('fict', 25.0) (5, 'mean', 'dep', 0, ('new', 10)) cov 0.686 ± 0.037 vlat 132 fp 0.70
+('fict', 25.0) (5, 'mean', 'dep', 1, 'old') cov 0.971 ± 0.031 vlat 87 fp 1.10
+('fict', 25.0) (5, 'mean', 'dep', 1, ('new', 10)) cov 0.971 ± 0.031 vlat 89 fp 0.70
+('fict', 25.0) ('nowit', 'old') cov 0.000 ± 0.000 vlat nan fp 1.10
+('fict', 25.0) ('nowit', ('new', 10)) cov 0.000 ± 0.000 vlat nan fp 0.70
+('ramp', 1) (1, 'mean', 'indep', 0, 'old') vcov 1.000 ± 0.000 vlat 121 fp 2.85
+('ramp', 1) (1, 'mean', 'indep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 140 fp 2.50
+('ramp', 1) (1, 'mean', 'indep', 1, 'old') vcov 1.000 ± 0.000 vlat 70 fp 2.85
+('ramp', 1) (1, 'mean', 'indep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 71 fp 2.50
+('ramp', 1) (1, 'mean', 'dep', 0, 'old') vcov 1.000 ± 0.000 vlat 119 fp 2.85
+('ramp', 1) (1, 'mean', 'dep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 138 fp 2.50
+('ramp', 1) (1, 'mean', 'dep', 1, 'old') vcov 1.000 ± 0.000 vlat 70 fp 2.85
+('ramp', 1) (1, 'mean', 'dep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 71 fp 2.50
+('ramp', 1) (5, 'mean', 'indep', 0, 'old') vcov 1.000 ± 0.000 vlat 138 fp 2.85
+('ramp', 1) (5, 'mean', 'indep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 150 fp 2.50
+('ramp', 1) (5, 'mean', 'indep', 1, 'old') vcov 1.000 ± 0.000 vlat 68 fp 2.85
+('ramp', 1) (5, 'mean', 'indep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 68 fp 2.50
+('ramp', 1) (5, 'mean', 'dep', 0, 'old') vcov 1.000 ± 0.000 vlat 139 fp 2.85
+('ramp', 1) (5, 'mean', 'dep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 150 fp 2.50
+('ramp', 1) (5, 'mean', 'dep', 1, 'old') vcov 1.000 ± 0.000 vlat 68 fp 2.85
+('ramp', 1) (5, 'mean', 'dep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 68 fp 2.50
+('ramp', 1) ('nowit', 'old') vcov 0.350 ± 0.214 vlat 166 fp 2.85
+('ramp', 1) ('nowit', ('new', 10)) vcov 0.350 ± 0.214 vlat 165 fp 2.50
+('ramp', 3) (1, 'mean', 'indep', 0, 'old') vcov 1.000 ± 0.000 vlat 122 fp 4.00
+('ramp', 3) (1, 'mean', 'indep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 138 fp 3.75
+('ramp', 3) (1, 'mean', 'indep', 1, 'old') vcov 1.000 ± 0.000 vlat 70 fp 4.00
+('ramp', 3) (1, 'mean', 'indep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 71 fp 3.75
+('ramp', 3) (1, 'mean', 'dep', 0, 'old') vcov 1.000 ± 0.000 vlat 124 fp 4.00
+('ramp', 3) (1, 'mean', 'dep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 140 fp 3.75
+('ramp', 3) (1, 'mean', 'dep', 1, 'old') vcov 1.000 ± 0.000 vlat 75 fp 4.00
+('ramp', 3) (1, 'mean', 'dep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 76 fp 3.75
+('ramp', 3) (5, 'mean', 'indep', 0, 'old') vcov 1.000 ± 0.000 vlat 141 fp 4.00
+('ramp', 3) (5, 'mean', 'indep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 149 fp 3.75
+('ramp', 3) (5, 'mean', 'indep', 1, 'old') vcov 1.000 ± 0.000 vlat 69 fp 4.00
+('ramp', 3) (5, 'mean', 'indep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 69 fp 3.75
+('ramp', 3) (5, 'mean', 'dep', 0, 'old') vcov 1.000 ± 0.000 vlat 145 fp 4.00
+('ramp', 3) (5, 'mean', 'dep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 156 fp 3.75
+('ramp', 3) (5, 'mean', 'dep', 1, 'old') vcov 1.000 ± 0.000 vlat 79 fp 4.00
+('ramp', 3) (5, 'mean', 'dep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 79 fp 3.75
+('ramp', 3) ('nowit', 'old') vcov 0.450 ± 0.144 vlat 167 fp 4.00
+('ramp', 3) ('nowit', ('new', 10)) vcov 0.450 ± 0.144 vlat 166 fp 3.75
+('ramp', 7) (1, 'mean', 'indep', 0, 'old') vcov 1.000 ± 0.000 vlat 122 fp 6.30
+('ramp', 7) (1, 'mean', 'indep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 138 fp 6.20
+('ramp', 7) (1, 'mean', 'indep', 1, 'old') vcov 1.000 ± 0.000 vlat 70 fp 6.30
+('ramp', 7) (1, 'mean', 'indep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 71 fp 6.20
+('ramp', 7) (1, 'mean', 'dep', 0, 'old') vcov 1.000 ± 0.000 vlat 131 fp 6.30
+('ramp', 7) (1, 'mean', 'dep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 148 fp 6.20
+('ramp', 7) (1, 'mean', 'dep', 1, 'old') vcov 1.000 ± 0.000 vlat 93 fp 6.30
+('ramp', 7) (1, 'mean', 'dep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 95 fp 6.20
+('ramp', 7) (5, 'mean', 'indep', 0, 'old') vcov 1.000 ± 0.000 vlat 141 fp 6.30
+('ramp', 7) (5, 'mean', 'indep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 148 fp 6.20
+('ramp', 7) (5, 'mean', 'indep', 1, 'old') vcov 1.000 ± 0.000 vlat 69 fp 6.30
+('ramp', 7) (5, 'mean', 'indep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 69 fp 6.20
+('ramp', 7) (5, 'mean', 'dep', 0, 'old') vcov 0.971 ± 0.026 vlat 159 fp 6.30
+('ramp', 7) (5, 'mean', 'dep', 0, ('new', 10)) vcov 0.707 ± 0.085 vlat 161 fp 6.20
+('ramp', 7) (5, 'mean', 'dep', 1, 'old') vcov 1.000 ± 0.000 vlat 110 fp 6.30
+('ramp', 7) (5, 'mean', 'dep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 111 fp 6.20
+('ramp', 7) ('nowit', 'old') vcov 0.457 ± 0.069 vlat 156 fp 6.30
+('ramp', 7) ('nowit', ('new', 10)) vcov 0.464 ± 0.067 vlat 156 fp 6.20
+('ramp', 10) (1, 'mean', 'indep', 0, 'old') vcov 1.000 ± 0.000 vlat 121 fp 8.25
+('ramp', 10) (1, 'mean', 'indep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 136 fp 8.20
+('ramp', 10) (1, 'mean', 'indep', 1, 'old') vcov 1.000 ± 0.000 vlat 70 fp 8.25
+('ramp', 10) (1, 'mean', 'indep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 71 fp 8.20
+('ramp', 10) (1, 'mean', 'dep', 0, 'old') vcov 0.990 ± 0.013 vlat 139 fp 8.25
+('ramp', 10) (1, 'mean', 'dep', 0, ('new', 10)) vcov 0.920 ± 0.042 vlat 155 fp 8.20
+('ramp', 10) (1, 'mean', 'dep', 1, 'old') vcov 1.000 ± 0.000 vlat 117 fp 8.25
+('ramp', 10) (1, 'mean', 'dep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 121 fp 8.20
+('ramp', 10) (5, 'mean', 'indep', 0, 'old') vcov 1.000 ± 0.000 vlat 140 fp 8.25
+('ramp', 10) (5, 'mean', 'indep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 147 fp 8.20
+('ramp', 10) (5, 'mean', 'indep', 1, 'old') vcov 1.000 ± 0.000 vlat 69 fp 8.25
+('ramp', 10) (5, 'mean', 'indep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 69 fp 8.20
+('ramp', 10) (5, 'mean', 'dep', 0, 'old') vcov 0.615 ± 0.061 vlat 156 fp 8.25
+('ramp', 10) (5, 'mean', 'dep', 0, ('new', 10)) vcov 0.480 ± 0.048 vlat 153 fp 8.20
+('ramp', 10) (5, 'mean', 'dep', 1, 'old') vcov 0.930 ± 0.032 vlat 154 fp 8.25
+('ramp', 10) (5, 'mean', 'dep', 1, ('new', 10)) vcov 0.930 ± 0.032 vlat 155 fp 8.20
+('ramp', 10) ('nowit', 'old') vcov 0.455 ± 0.050 vlat 152 fp 8.25
+('ramp', 10) ('nowit', ('new', 10)) vcov 0.460 ± 0.052 vlat 151 fp 8.20
+('ramp', 14) (1, 'mean', 'indep', 0, 'old') vcov 1.000 ± 0.000 vlat 123 fp 11.10
+('ramp', 14) (1, 'mean', 'indep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 136 fp 11.00
+('ramp', 14) (1, 'mean', 'indep', 1, 'old') vcov 1.000 ± 0.000 vlat 70 fp 11.10
+('ramp', 14) (1, 'mean', 'indep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 71 fp 11.00
+('ramp', 14) (1, 'mean', 'dep', 0, 'old') vcov 0.307 ± 0.039 vlat 142 fp 11.10
+('ramp', 14) (1, 'mean', 'dep', 0, ('new', 10)) vcov 0.307 ± 0.039 vlat 141 fp 11.00
+('ramp', 14) (1, 'mean', 'dep', 1, 'old') vcov 0.307 ± 0.039 vlat 142 fp 11.10
+('ramp', 14) (1, 'mean', 'dep', 1, ('new', 10)) vcov 0.307 ± 0.039 vlat 141 fp 11.00
+('ramp', 14) (5, 'mean', 'indep', 0, 'old') vcov 1.000 ± 0.000 vlat 140 fp 11.10
+('ramp', 14) (5, 'mean', 'indep', 0, ('new', 10)) vcov 1.000 ± 0.000 vlat 147 fp 11.00
+('ramp', 14) (5, 'mean', 'indep', 1, 'old') vcov 1.000 ± 0.000 vlat 69 fp 11.10
+('ramp', 14) (5, 'mean', 'indep', 1, ('new', 10)) vcov 1.000 ± 0.000 vlat 69 fp 11.00
+('ramp', 14) (5, 'mean', 'dep', 0, 'old') vcov 0.307 ± 0.039 vlat 142 fp 11.10
+('ramp', 14) (5, 'mean', 'dep', 0, ('new', 10)) vcov 0.307 ± 0.039 vlat 141 fp 11.00
+('ramp', 14) (5, 'mean', 'dep', 1, 'old') vcov 0.307 ± 0.039 vlat 142 fp 11.10
+('ramp', 14) (5, 'mean', 'dep', 1, ('new', 10)) vcov 0.307 ± 0.039 vlat 141 fp 11.00
+('ramp', 14) ('nowit', 'old') vcov 0.307 ± 0.039 vlat 142 fp 11.10
+('ramp', 14) ('nowit', ('new', 10)) vcov 0.307 ± 0.039 vlat 141 fp 11.00
+lie (1, 'mean', 0.0, 0, 'old') mutual pairs 0.006 ± 0.003 fprate 0.007
+lie (1, 'mean', 0.0, 0, ('new', 10)) mutual pairs 0.004 ± 0.002 fprate 0.004
+lie (1, 'mean', 0.0, 1, 'old') mutual pairs 0.006 ± 0.003 fprate 0.007
+lie (1, 'mean', 0.0, 1, ('new', 10)) mutual pairs 0.004 ± 0.002 fprate 0.004
+lie (1, 'mean', 4.0, 0, 'old') mutual pairs 1.000 ± 0.000 fprate 1.000
+lie (1, 'mean', 4.0, 0, ('new', 10)) mutual pairs 0.945 ± 0.009 fprate 0.945
+lie (1, 'mean', 4.0, 1, 'old') mutual pairs 1.000 ± 0.000 fprate 1.000
+lie (1, 'mean', 4.0, 1, ('new', 10)) mutual pairs 0.996 ± 0.003 fprate 0.996
+lie (1, 'mean', 20.0, 0, 'old') mutual pairs 1.000 ± 0.000 fprate 1.000
+lie (1, 'mean', 20.0, 0, ('new', 10)) mutual pairs 0.941 ± 0.011 fprate 0.941
+lie (1, 'mean', 20.0, 1, 'old') mutual pairs 1.000 ± 0.000 fprate 1.000
+lie (1, 'mean', 20.0, 1, ('new', 10)) mutual pairs 1.000 ± 0.000 fprate 1.000

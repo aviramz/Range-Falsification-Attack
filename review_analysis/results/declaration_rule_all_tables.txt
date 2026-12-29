@@ -1,0 +1,62 @@
+rows 850 mismatch vs published 0
+connectivity ['6.0'] old: 0.218±0.007 lat 12.8 FP 1.15 vlat 11.0 | ('new', 10): 0.218±0.007 lat 12.8 FP 0.75 vlat 11.0
+connectivity ['9.0'] old: 0.461±0.031 lat 72.6 FP 10.30 vlat 11.0 | ('new', 10): 0.461±0.031 lat 72.1 FP 10.00 vlat 11.0
+connectivity ['12.0'] old: 0.668±0.025 lat 89.8 FP 18.65 vlat 11.0 | ('new', 10): 0.671±0.026 lat 89.6 FP 18.40 vlat 10.9
+connectivity ['18.0'] old: 0.982±0.014 lat 96.3 FP 33.15 vlat 11.0 | ('new', 10): 0.982±0.014 lat 95.4 FP 32.85 vlat 10.5
+connectivity ['25.0'] old: 1.000±0.000 lat 92.7 FP 42.40 vlat 11.0 | ('new', 10): 1.000±0.000 lat 91.8 FP 42.15 vlat 10.1
+n_victims ['1'] old: 0.339±0.022 lat 104.7 FP 8.95 vlat 11.0 | ('new', 10): 0.346±0.018 lat 105.7 FP 8.60 vlat 11.0
+n_victims ['2'] old: 0.554±0.043 lat 98.1 FP 14.35 vlat 11.0 | ('new', 10): 0.557±0.041 lat 98.1 FP 14.10 vlat 11.0
+n_victims ['3'] old: 0.668±0.025 lat 89.8 FP 18.65 vlat 11.0 | ('new', 10): 0.671±0.026 lat 89.6 FP 18.40 vlat 10.9
+n_victims ['5'] old: 0.779±0.034 lat 71.5 FP 22.75 vlat 11.0 | ('new', 10): 0.779±0.034 lat 70.9 FP 22.35 vlat 10.9
+n_victims ['8'] old: 0.889±0.021 lat 50.2 FP 27.05 vlat 11.0 | ('new', 10): 0.889±0.021 lat 49.7 FP 26.75 vlat 10.8
+attack_magnitude ['0.3'] old: 0.625±0.038 lat 101.8 FP 12.20 vlat 11.0 | ('new', 10): 0.632±0.036 lat 102.3 FP 12.15 vlat 11.0
+attack_magnitude ['0.6'] old: 0.654±0.036 lat 93.4 FP 17.25 vlat 11.0 | ('new', 10): 0.654±0.036 lat 92.8 FP 17.00 vlat 11.0
+attack_magnitude ['1.2'] old: 0.668±0.025 lat 89.8 FP 18.65 vlat 11.0 | ('new', 10): 0.671±0.026 lat 89.6 FP 18.40 vlat 10.9
+attack_magnitude ['2.0'] old: 0.671±0.026 lat 87.7 FP 18.95 vlat 11.0 | ('new', 10): 0.671±0.026 lat 86.8 FP 18.75 vlat 10.4
+attack_magnitude ['3.0'] old: 0.671±0.026 lat 86.2 FP 19.30 vlat 11.0 | ('new', 10): 0.671±0.026 lat 85.2 FP 19.05 vlat 10.2
+attack_profile ['none'] old: 0.000±0.000 lat nan FP 1.10 vlat nan | ('new', 10): 0.000±0.000 lat nan FP 0.50 vlat nan
+attack_profile ['constant'] old: 0.618±0.036 lat 115.0 FP 18.20 vlat 1.0 | ('new', 10): 0.618±0.036 lat 114.0 FP 17.70 vlat 0.2
+attack_profile ['staircase'] old: 0.591±0.030 lat 127.5 FP 17.00 vlat 11.0 | ('new', 10): 0.600±0.029 lat 127.4 FP 16.60 vlat 11.0
+attack_profile ['ramp'] old: 0.300±0.075 lat 160.3 FP 4.00 vlat 6.7 | ('new', 10): 0.300±0.075 lat 159.3 FP 3.60 vlat 6.7
+attack_profile ['oscillating'] old: 0.500±0.061 lat 139.1 FP 9.00 vlat 2.0 | ('new', 10): 0.509±0.054 lat 139.4 FP 8.50 vlat 2.0
+attack_profile ['intermittent'] old: 0.518±0.053 lat 155.5 FP 11.10 vlat 1.0 | ('new', 10): 0.518±0.053 lat 154.5 FP 10.60 vlat 0.2
+n_drones ['4'] old: 1.000±0.000 lat 11.0 FP 0.00 vlat 11.0 | ('new', 10): 1.000±0.000 lat 11.0 FP 0.00 vlat 11.0
+n_drones ['6'] old: 0.820±0.070 lat 40.7 FP 6.90 vlat 11.0 | ('new', 10): 0.820±0.070 lat 40.3 FP 6.90 vlat 10.8
+n_drones ['8'] old: 0.843±0.065 lat 67.8 FP 10.10 vlat 11.0 | ('new', 10): 0.843±0.065 lat 67.2 FP 9.90 vlat 10.9
+n_drones ['10'] old: 0.733±0.048 lat 73.4 FP 13.00 vlat 11.0 | ('new', 10): 0.733±0.048 lat 72.8 FP 13.10 vlat 10.9
+n_drones ['12'] old: 0.736±0.032 lat 79.7 FP 15.70 vlat 11.0 | ('new', 10): 0.736±0.032 lat 79.0 FP 15.40 vlat 10.9
+n_drones ['14'] old: 0.669±0.051 lat 83.2 FP 17.00 vlat 11.0 | ('new', 10): 0.669±0.051 lat 82.5 FP 16.60 vlat 10.9
+n_drones ['16'] old: 0.647±0.028 lat 90.4 FP 19.50 vlat 11.0 | ('new', 10): 0.647±0.028 lat 90.8 FP 19.00 vlat 10.9
+n_drones ['18'] old: 0.606±0.049 lat 94.9 FP 19.80 vlat 11.0 | ('new', 10): 0.606±0.049 lat 94.7 FP 18.90 vlat 10.9
+n_drones ['20'] old: 0.511±0.041 lat 88.9 FP 19.60 vlat 11.0 | ('new', 10): 0.511±0.041 lat 88.2 FP 18.10 vlat 11.0
+n_connectivity_interaction ['4', '5.9'] old: 1.000±0.000 lat 11.0 FP 0.00 vlat 11.0 | ('new', 10): 1.000±0.000 lat 11.0 FP 0.00 vlat 11.0
+n_connectivity_interaction ['4', '6.5'] old: 1.000±0.000 lat 11.0 FP 0.00 vlat 11.0 | ('new', 10): 1.000±0.000 lat 11.0 FP 0.00 vlat 11.0
+n_connectivity_interaction ['4', '21.5'] old: 1.000±0.000 lat 11.0 FP 0.00 vlat 11.0 | ('new', 10): 1.000±0.000 lat 11.0 FP 0.00 vlat 11.0
+n_connectivity_interaction ['10', '7.0'] old: 0.389±0.025 lat 25.3 FP 1.80 vlat 11.0 | ('new', 10): 0.389±0.025 lat 25.1 FP 1.70 vlat 11.0
+n_connectivity_interaction ['10', '9.9'] old: 0.644±0.051 lat 64.7 FP 8.30 vlat 11.0 | ('new', 10): 0.644±0.051 lat 64.2 FP 8.35 vlat 10.9
+n_connectivity_interaction ['10', '21.5'] old: 1.000±0.000 lat 81.3 FP 24.65 vlat 11.0 | ('new', 10): 1.000±0.000 lat 80.4 FP 24.60 vlat 10.2
+n_connectivity_interaction ['20', '9.4'] old: 0.324±0.023 lat 68.0 FP 9.80 vlat 11.0 | ('new', 10): 0.324±0.023 lat 67.5 FP 8.60 vlat 11.0
+n_connectivity_interaction ['20', '14.0'] old: 0.658±0.036 lat 96.7 FP 28.90 vlat 11.0 | ('new', 10): 0.658±0.036 lat 95.9 FP 27.95 vlat 10.9
+n_connectivity_interaction ['20', '30.8'] old: 1.000±0.000 lat 96.3 FP 61.35 vlat 11.0 | ('new', 10): 1.000±0.000 lat 95.3 FP 60.45 vlat 10.1
+fictitious_point ['6.0', 'False'] old: 0.564±0.044 lat 147.0 FP 0.80 vlat 137.0 | ('new', 10): 0.457±0.037 lat 156.3 FP 0.40 vlat 145.6
+fictitious_point ['6.0', 'True'] old: 0.800±0.054 lat 95.3 FP 0.80 vlat 94.6 | ('new', 10): 0.800±0.054 lat 96.1 FP 0.40 vlat 95.4
+fictitious_point ['9.0', 'False'] old: 0.564±0.044 lat 147.0 FP 0.80 vlat 137.0 | ('new', 10): 0.457±0.037 lat 156.3 FP 0.40 vlat 145.6
+fictitious_point ['9.0', 'True'] old: 0.800±0.054 lat 95.2 FP 0.80 vlat 94.4 | ('new', 10): 0.800±0.054 lat 95.8 FP 0.40 vlat 95.3
+fictitious_point ['12.0', 'False'] old: 0.564±0.044 lat 147.0 FP 0.90 vlat 137.0 | ('new', 10): 0.457±0.037 lat 156.3 FP 0.50 vlat 145.6
+fictitious_point ['12.0', 'True'] old: 0.800±0.054 lat 95.1 FP 0.90 vlat 94.3 | ('new', 10): 0.800±0.054 lat 95.7 FP 0.50 vlat 95.1
+fictitious_point ['18.0', 'False'] old: 0.571±0.047 lat 147.3 FP 1.00 vlat 137.0 | ('new', 10): 0.457±0.037 lat 156.3 FP 0.60 vlat 145.6
+fictitious_point ['18.0', 'True'] old: 0.800±0.054 lat 95.0 FP 1.00 vlat 94.2 | ('new', 10): 0.800±0.054 lat 95.7 FP 0.60 vlat 95.0
+fictitious_point ['25.0', 'False'] old: 0.579±0.044 lat 147.1 FP 1.10 vlat 136.9 | ('new', 10): 0.464±0.031 lat 155.8 FP 0.70 vlat 144.0
+fictitious_point ['25.0', 'True'] old: 0.800±0.054 lat 95.0 FP 1.10 vlat 94.2 | ('new', 10): 0.800±0.054 lat 95.7 FP 0.70 vlat 95.0
+robust_vs_plain ['plain'] old: 0.704±0.027 lat 85.0 FP 36.00 vlat 11.0 | ('new', 10): 0.704±0.027 lat 84.1 FP 35.75 vlat 10.5
+robust_vs_plain ['robust'] old: 0.668±0.025 lat 89.8 FP 18.65 vlat 11.0 | ('new', 10): 0.671±0.026 lat 89.6 FP 18.40 vlat 10.9
+smart_attacker_witness ['naive', 'False'] old: 1.000±0.000 lat 6.8 FP 4.00 vlat 6.8 | ('new', 10): 1.000±0.000 lat 6.9 FP 3.75 vlat 6.9
+smart_attacker_witness ['naive', 'True'] old: 1.000±0.000 lat 6.8 FP 4.00 vlat 6.8 | ('new', 10): 1.000±0.000 lat 6.9 FP 3.75 vlat 6.9
+smart_attacker_witness ['smart', 'False'] old: 0.450±0.144 lat 167.2 FP 4.00 vlat 167.2 | ('new', 10): 0.450±0.144 lat 166.2 FP 3.75 vlat 166.2
+smart_attacker_witness ['smart', 'True'] old: 1.000±0.000 lat 122.5 FP 4.00 vlat 122.5 | ('new', 10): 1.000±0.000 lat 135.6 FP 3.75 vlat 135.6
+
+W sensitivity (max change vs new10 across all configs): cov, fp
+('new', 2) 0.1214285714285714 0.0
+('new', 5) 0.06428571428571428 0.0
+('new', 20) 0.02857142857142857 0.0
+('new', None) 0.06428571428571428 0.0
