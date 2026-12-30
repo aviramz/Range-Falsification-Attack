@@ -24,7 +24,7 @@ def write(name, meta, **data):
     print(name, round(len(page) / 1024), "kB")
 
 
-def flight(source, name, title, sub, start, story, note, frame, ref_t=0, **more):
+def flight(source, name, title, sub, start, story, note, frame, ref_t=0, grow=False, **more):
     d = np.load(HERE / "data" / source)
     t = d["t"] - d["onset"]
     keep = (t >= start - 1e-6) & np.isfinite(d["fit"]) | (t >= start - 1e-6) & (t < -15)
@@ -52,13 +52,53 @@ def flight(source, name, title, sub, start, story, note, frame, ref_t=0, **more)
         dict(label="Drones that accuse D2", v=[rle([("%d of %d" % (x, n - 1), "ok" if x else "") for x in good])]),
         dict(label="Honest drones accused", v=[rle([(str(x), "warn" if x else "") for x in wrong])]),
     ]
-    spark = more.pop("spark")(t, near.min(1), D[:, 0, 1], rep[:, 0], fit, off)
+    if grow:
+        c = pos.astype(float).mean(1)
+        k = np.ones(11) / 11
+        v = np.linalg.norm(np.stack([np.convolve(np.pad(np.gradient(c[:, i], t), 5, mode="edge"), k, "valid") for i in range(3)], 1), axis=1)
+        rows.insert(1, dict(label="Speed of the whole swarm", v=[rle([("%.1f m/s" % x, "bad" if x > 1 else "") for x in v])]))
+        more["spark_data"] = v
+    spark = more.pop("spark")(t, near.min(1), more.pop("spark_data", D[:, 0, 1]), rep[:, 0], fit, off)
     meta = dict(n=n, title=title, sub=sub, liar=liar, onset=0, liarText="D2, the liar (true position)", unit="s", fps=10, grid=1, size=.12, trail=60,
                 frame=frame, ref=int(np.searchsorted(t, ref_t)), centre=pos[len(pos) // 2].mean(0).round(2).tolist(), d_s=SAFE, d_min=HIT, note=note, fresh=2,
                 layers=["est", "acc", "pair", "rings", "trail", "drop", "id", "follow"], **more)
     write(name, meta, t=np.round(t, 2).tolist(), pos=np.round(pos.astype(float), 3).tolist(),
-          est=[None if not np.isfinite(e).all() else np.round(np.c_[e, np.zeros(n)].astype(float), 3).tolist() for e in est], acc=[acc], rows=rows, spark=spark, story=[story])
+          est=[None if not np.isfinite(e).all() else np.round(np.c_[e, np.zeros(n)].astype(float), 3).tolist() for e in est], acc=[acc], rows=rows, spark=spark, story=[story], **(dict(size=[zoom(pos, 1.1, 0)]) if grow else {}))
     return near.min(1), t
+
+
+def zoom(pos, margin, floor):
+    """View radius per frame: the size of the swarm, smoothed so that the camera moves slowly."""
+    r = np.linalg.norm(pos[..., :2] - pos[..., :2].mean(1, keepdims=True), axis=2).max(1)
+    r = np.maximum.accumulate(np.maximum(r, floor))
+    k = np.hanning(41)
+    return np.round(margin * np.convolve(np.pad(r, 20, mode="edge"), k / k.sum(), "valid"), 2).tolist()
+
+
+def closed_loop(source, name, title, sub, lies, views, story, note, spark_max, spark_cap, **more):
+    """The same run with lies of different sizes; view 0 is the run without a lie."""
+    d = np.load(HERE / "data" / source)
+    t, P = d["t"], d["pos"].astype(float)
+    P[..., 2] += 1.0                                     # the model is relative: height above ground is for display
+    n, liar = P.shape[2], 1
+    iu = np.triu_indices(n, 1)
+    near, wide, bias = [], [], []
+    for p, (step, top) in zip(P, lies):
+        m = np.linalg.norm(p[:, iu[0]] - p[:, iu[1]], axis=2)
+        near.append(m), wide.append(m.max(1))
+        bias.append(np.minimum(top, step * np.floor(np.maximum(t, 0) + 1e-6)))
+    speed = [np.linalg.norm(np.gradient(p, t, axis=0), axis=2).max(1) for p in P]
+    rows = [dict(label="Length added to D2's distances", v=[rle([("%.2g m" % b, "bad" if b else "") for b in x]) for x in bias]),
+            dict(label="Closest pair", v=[rle([("%.1f m" % x, "bad" if x < HIT else "warn" if x < SAFE else "") for x in m.min(1)]) for m in near]),
+            dict(label="Width of the swarm", v=[rle([("%.0f m" % x, "bad" if x > 1.25 * w[0] else "ok") for x in w]) for w in wide]),
+            dict(label="Fastest drone", v=[rle([("%.0f m/s" % x, "") for x in w]) for w in speed])]
+    spark = dict(max=spark_max, cap=spark_cap, series=[dict(c=c, y=clean(w, 1)) for c, w in zip(("acc", "warn", "bad")[-len(P):] if len(P) == 3 else ("acc", "bad"), wide)])
+    r0 = float(np.linalg.norm(P[0, 0, :, :2] - P[0, 0, :, :2].mean(0), axis=1).max())
+    meta = dict(n=n, title=title, sub=sub, liar=liar, onset=0, liarText="D2, the liar", unit="s", fps=10, grid=1, trail=40, centre=[0, 0, 1], multi=1, view=len(P) - 1,
+                d_s=SAFE, d_min=HIT, note=note, views=views, victims=[i for i in range(n) if i != liar], fresh=2,
+                layers=["ghost", "links", "pair", "trail", "drop", "id", "follow"], **more)
+    write(name, meta, t=np.round(t, 2).tolist(), pos=[np.round(p, 2).tolist() for p in P], est=None, bias=[np.round(b, 2).tolist() for b in bias], acc=[[]] * len(P),
+          size=[zoom(p, 1.08, r0) for p in P], rows=rows, spark=spark, story=story, )
 
 
 def clean(y, n=3):
@@ -97,6 +137,11 @@ def simulator(name, title, sub, keys, views, story, note, onset, **more):
 def distance_spark(t, near, d12, rep, fit, off):
     return dict(max=4, marks=[dict(y=HIT, c="bad")], cap="Distance D1–D2 in metres: true (blue), reported (orange, dashed). Red line: 0.3 m. Click to jump.",
                 series=[dict(c="acc", y=clean(d12, 2)), dict(c="org", dash=1, y=clean(rep, 2))])
+
+
+def speed_spark(t, near, speed, rep, fit, off):
+    return dict(max=4, cap="Speed of the whole swarm (blue) and size of the lie in metres (red), 0 to 4. Click to jump.",
+                series=[dict(c="acc", y=clean(speed, 2)), dict(c="bad", y=clean(np.where(t < 0, np.nan, off), 2))])
 
 
 def contradiction_spark(t, near, d12, rep, fit, off):
@@ -170,5 +215,43 @@ if __name__ == "__main__":
                 dict(t=104, text="At the end, every honest drone accuses every other honest drone: 182 false accusations. The design needs honest witnesses.")]],
               "Recorded simulator run. One cycle: every pair measures its distance once, with one witness. The simulator is flat; the height is only for display.", 0,
               table=witness_table, view=1, onlyWrong=1, liarText="D2, the lying witness", events=[], layers=["acc", "trail", "drop", "id", "follow"])
+    closed_loop("closed_loop_12_drones.npz", "r5_one_liar_tears_the_swarm_apart.html", "R5 · One liar tears a swarm of twelve apart.",
+                "Twelve drones hold a ring · closed-loop Python model · D2 enlarges its distances to all others, up to 3 m · seed 1", [(0, 0), (.6, 3.0)],
+                [dict(name="No attack", short="No attack", honest=1), dict(name="D2 lies", short="D2 lies")],
+                [[dict(t=-6, text="Twelve drones hold a ring without GNSS and without ground anchors. They steer only by the distances that they measure between them."),
+                  dict(t=2, text="Nobody lies, and the ring stays 12 m wide until the end. Switch to \u201cD2 lies\u201d to see the same run with one attacker.")],
+                 [dict(t=-6, text="Twelve drones hold a ring without GNSS and without ground anchors. They steer only by the distances that they measure between them."),
+                  dict(t=0, text="D2 starts to lie: it makes its distance to every other drone longer, by 0.6 m more each second, up to 3 m (the spacing of the ring)."),
+                  dict(t=4, text="The drones try to reach positions that satisfy all distances. No such positions exist, so the ring bends. Dashed circles: the same swarm without the lie."),
+                  dict(t=8, text="The shape collapses. Eleven honest drones, with working radios and motors, no longer agree on where they are."),
+                  dict(t=11, text="The swarm flies apart. Its drones move at up to 6 m/s, and neighbours pass within about 1 m of each other."),
+                  dict(t=16, text="Within 16 s, the swarm grew from 12 m to 65 m. One liar was enough. Nobody had to jam a radio or break any encryption.")]],
+                "New run of the model of the paper's 660-run sweep. No drone defends itself here. In that sweep, a lie of this size broke the ring in all 10 runs. The height is only for display.",
+                70, "Width of the swarm, 0 to 70 m: without the lie (blue) and with it (red). Click to jump.", size=.26, events=[dict(t=0, text="D2 starts to lie"), dict(t=8, text="ring collapses")], off=["pair"])
+    flight("flight_6_drones_seed3.npz", "r6_one_liar_carries_the_swarm_away.html", "R6 · One liar carries the whole swarm away.",
+           "Six simulated Crazyflie drones · Crazyflie firmware in CrazySim · fictitious-point attack · seed 3", -10,
+           [dict(t=-10, text="Six drones hold a ring. They have no GNSS and no ground anchors. The swarm as a whole drifts slowly, by about 0.1 m every second."),
+            dict(t=0, text="D2 starts to lie. Its distances describe a place where it is not, and this place moves away from it."),
+            dict(t=6.4, text="D3 accuses D2 (green arrow). In this experiment nobody acts on an accusation."),
+            dict(t=10, text="The others steer by a D2 that is not where they think it is. Their corrections no longer cancel out, and the whole swarm starts to move."),
+            dict(t=20, text="The ring breaks: D2 passes D3 at 0.8 m, less than a third of their spacing. All five honest drones accuse D2 by now or within a second."),
+            dict(t=25, text="The swarm has lost its formation and still gains speed. It has no outside reference that could show this."),
+            dict(t=28, text="After 30 s, the swarm moves at more than 3 m/s and has flown almost 40 m, though its only order was to stay in place.")],
+           "Recorded flight. The accusations come from running the detector on the radio log of this flight. The view follows the swarm; look at the grid and the trails to see it move.",
+           1.1, grow=True, events=[dict(t=0, text="D2 starts to lie"), dict(t=6.4, text="first accusation"), dict(t=21, text="ring breaks")], off=["rings"], spark=speed_spark)
+    closed_loop("closed_loop_6_drones.npz", "r7_how_big_must_the_lie_be.html", "R7 · How big must the lie be?",
+                "Six drones hold a ring with 3 m spacing · closed-loop Python model · D2 enlarges its distances to all others · seed 1", [(0, 0), (.15, .75), (.3, 1.5)],
+                [dict(name="No lie", short="No lie", honest=1), dict(name="Lie of 0.75 m", short="0.75 m"), dict(name="Lie of 1.5 m", short="1.5 m")],
+                [[dict(t=-6, text="Six drones hold a ring by distances only. Nobody lies, and the ring keeps its shape. Choose a lie below to compare the same run.")],
+                 [dict(t=-6, text="The same run. D2 is honest for now."),
+                  dict(t=0, text="D2 makes its distances longer, up to 0.75 m: a quarter of the spacing."),
+                  dict(t=6, text="The ring is dented. D2 sits closer to its neighbours than it should, but the swarm holds together. In a sweep of 660 runs, lies up to this size broke the ring in 2 of 320 runs.")],
+                 [dict(t=-6, text="The same run. D2 is honest for now."),
+                  dict(t=0, text="D2 makes its distances longer, up to 1.5 m: half of the spacing."),
+                  dict(t=6, text="At first the ring is only dented, as with the smaller lie."),
+                  dict(t=13, text="Then the shape gives way. D1 and D2 pass each other at 0.36 m."),
+                  dict(t=20, text="The ring does not recover: drones cross the swarm at high speed. In the sweep, lies of this size broke the ring of six drones in 33 of 80 runs.")]],
+                "New run of the model of the paper's 660-run sweep. No drone defends itself here. In this model the whole swarm drifts, also without a lie. The height is only for display.",
+                12, "Width of the swarm, 0 to 12 m: no lie (blue), 0.75 m (orange), 1.5 m (red). Click to jump.", size=.12, events=[dict(t=0, text="D2 starts to lie")], off=["ghost"])
     index = (HERE / "index.html").read_text(encoding="utf-8")
     assert all(p.name in index for p in HERE.glob("r[0-9]_*.html"))

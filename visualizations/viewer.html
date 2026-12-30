@@ -41,11 +41,11 @@ label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}a{color:var(
 <script>const DATA=__DATA__;</script>
 <script>
 "use strict";
-const M=DATA.meta,T=DATA.t,P=DATA.pos,E=DATA.est,N=M.n,L=T.length-1,$=i=>document.getElementById(i);
+let P=DATA.pos;const M=DATA.meta,T=DATA.t,E=DATA.est,N=M.n,L=T.length-1,$=i=>document.getElementById(i);
 const PAL=["#3b82f6","#22c55e","#e879f9","#f59e0b","#06b6d4","#a78bfa","#f472b6","#84cc16","#fb923c","#14b8a6","#c084fc","#facc15","#60a5fa","#4ade80","#e2e8f0"];
 const C={bad:"#f85149",warn:"#d29922",good:"#3fb950",acc:"#58a6ff",mut:"#8b949e",txt:"#e6edf3",org:"#f0883e"};
-const LAYERS={trail:"trails",drop:"drop lines",id:"IDs",est:"reported positions",pair:"closest pair",rings:"safety rings",acc:"accusations",links:"falsified distances",follow:"follow the swarm"};
-const opt={};for(const k in LAYERS)opt[k]=M.layers.includes(k)&&!(M.off||[]).includes(k);
+const LAYERS={trail:"trails",drop:"drop lines",id:"IDs",est:"reported positions",pair:"closest pair",rings:"safety rings",acc:"accusations",ghost:"no-lie swarm",links:"falsified distances",follow:"follow swarm"};
+if(M.multi)P=DATA.pos[0];const opt={};for(const k in LAYERS)opt[k]=M.layers.includes(k)&&!(M.off||[]).includes(k);
 let fi=0,fr=0,playing=false,last=0,view=0,W=0,H=0,S=1,ctr=[0,0,0],FR=0;
 const CAM=Object.assign({yaw:-.65,pitch:.55,zoom:1,px:0,py:0},M.cam||{});let cam={...CAM};
 const cv=$("c"),g=cv.getContext("2d"),sp=$("spark"),s=sp.getContext("2d");let SW=0,SH=0;
@@ -68,8 +68,8 @@ function arrow(a,b,col,w,al,r){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,d
   g.globalAlpha=al;ln([x0,y0],[x1-ux*h*.7,y1-uy*h*.7],col,w);g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*h-uy*h*.5,y1-uy*h+ux*h*.5);g.lineTo(x1-ux*h+uy*h*.5,y1-uy*h-ux*h*.5);g.closePath();g.fill();g.globalAlpha=1}
 const lying=t=>M.liar!=null&&t>=M.onset&&!(M.views&&M.views[view].honest);
 function draw(){
-  if(!W)return;const t=now(),p=frame();S=.42*Math.min(W*.8,H)/FR*cam.zoom;g.clearRect(0,0,W,H);
-  const st=M.grid,sp0=Math.ceil(2.6*FR/st)*st,x0=Math.floor((ctr[0]-sp0)/st)*st,x1=x0+2*sp0,y0=Math.floor((ctr[1]-sp0)/st)*st,y1=y0+2*sp0;
+  if(!W)return;const t=now(),p=frame();if(DATA.size){const z=DATA.size[M.multi?view:0];FR=mix(z[fi],z[Math.min(L,fi+1)],fr)}S=.42*Math.min(W*.8,H)/FR*cam.zoom;g.clearRect(0,0,W,H);
+  const st=DATA.size?(FR>22?10:FR>9?5:M.grid):M.grid,sp0=Math.ceil(2.6*FR/st)*st,x0=Math.floor((ctr[0]-sp0)/st)*st,x1=x0+2*sp0,y0=Math.floor((ctr[1]-sp0)/st)*st,y1=y0+2*sp0;
   for(let x=x0;x<=x1;x+=st)ln(pr([x,y0,0]),pr([x,y1,0]),Math.round(x/st)%5?"#1a212b":"#263040",1);
   for(let y=y0;y<=y1;y+=st)ln(pr([x0,y,0]),pr([x1,y,0]),Math.round(y/st)%5?"#1a212b":"#263040",1);
   const bx=Math.floor(ctr[0]),by=Math.floor(ctr[1]-FR*.98),q0=pr([bx,by,0]),q1=pr([bx+st,by,0]);ln(q0,q1,C.mut,2);g.fillStyle=C.mut;g.font="11px system-ui,sans-serif";g.textAlign="center";g.fillText(st+" m",(q0[0]+q1[0])/2,Math.max(q0[1],q1[1])+14);
@@ -78,7 +78,8 @@ function draw(){
   for(const[i]of ord){const u=pr([p[i][0],p[i][1],0]);g.fillStyle="rgba(0,0,0,.4)";g.beginPath();g.ellipse(u[0],u[1],r0*.9,r0*.45,0,0,7);g.fill();if(opt.drop)ln(Q[i],u,"rgba(139,148,158,.25)",1)}
   const accBy=new Set(A.filter(a=>a.ok).map(a=>a.o)),col=i=>$("colour").value==="drone"?PAL[i%PAL.length]:(i===M.liar&&!(M.views&&M.views[view].honest)&&t>=M.onset?C.bad:C.acc);
   if(opt.trail){const n=M.trail,k0=Math.max(0,fi-n);for(let i=0;i<N;i++){let a=pr(P[k0][i]);g.strokeStyle=col(i);g.lineWidth=1.5;for(let k=k0+1;k<=fi+1;k++){const b=k<=fi?pr(P[k][i]):Q[i];g.globalAlpha=.5*(k-k0)/(fi+1-k0);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();a=b}g.globalAlpha=1}}
-  if(opt.links&&lie&&DATA.bias[fi])for(const v of M.victims){ln(Q[M.liar],Q[v],C.bad,1.6,[6,5]);if(DATA.bias[fi])top.push([(Q[M.liar][0]+Q[v][0])/2,(Q[M.liar][1]+Q[v][1])/2,"+"+DATA.bias[fi].toFixed(1)+" m",C.bad])}
+  if(opt.ghost&&view>0){const G=DATA.pos[0];g.globalAlpha=.8;for(let i=0;i<N;i++){const a=G[fi][i],b=G[Math.min(L,fi+1)][i],q=pr([mix(a[0],b[0],fr),mix(a[1],b[1],fr),mix(a[2],b[2],fr)]);g.strokeStyle=C.mut;g.lineWidth=1.4;g.setLineDash([3,3]);g.beginPath();g.arc(q[0],q[1],r0+2,0,7);g.stroke();g.setLineDash([])}g.globalAlpha=1}
+  if(opt.links&&lie&&(M.multi?DATA.bias[view]:DATA.bias)[fi])for(const v of M.victims){ln(Q[M.liar],Q[v],M.multi?"rgba(248,81,73,.45)":C.bad,M.multi?1:1.6,[6,5]);if(!M.multi)top.push([(Q[M.liar][0]+Q[v][0])/2,(Q[M.liar][1]+Q[v][1])/2,"+"+DATA.bias[fi].toFixed(1)+" m",C.bad])}
   if(opt.acc){const many=A.length>40;for(const a of A){const f=Math.max(0,1-(t-a.t)/(M.fresh||1));arrow(Q[a.o],Q[a.a],a.ok?C.good:C.org,(a.first&&!many?2.6:1.2)+1.6*f,Math.min(1,(many?.32:a.first?.95:.6)+f),r0)}}
   if(opt.rings)for(let i=0;i<N;i++){let near=false;for(let j=0;j<N;j++)if(j!==i&&dist(p[i],p[j])<M.d_s)near=true;circ(p[i],M.d_s/2,near?C.warn:"rgba(139,148,158,.3)",near?1.6:1,[4,4])}
   for(const[i,q]of ord){const c=col(i);g.fillStyle=c;g.beginPath();g.arc(q[0],q[1],r0,0,7);g.fill();const gr=g.createRadialGradient(q[0]-r0*.35,q[1]-r0*.35,r0*.1,q[0],q[1],r0);gr.addColorStop(0,"#fff");gr.addColorStop(.3,c);gr.addColorStop(1,"rgba(0,0,0,.55)");g.fillStyle=gr;g.globalAlpha=.6;g.fill();g.globalAlpha=1;
@@ -108,7 +109,8 @@ function legend(){const el=$("legend");el.replaceChildren();const add=(svg,t)=>{
   const dot=c=>`<circle cx="9" cy="6" r="4.5" fill="${c}"/>`,ar=c=>`<path d="M1 6H12" stroke="${c}" stroke-width="2"/><path d="M17 6L11 2.5V9.5Z" fill="${c}"/>`;
   if($("colour").value==="role"){add(dot(C.acc),"honest drone");add(dot(C.bad),M.liarText)}else add(dot(PAL[0]),"colour = drone");
   if(opt.est&&E){add(`<circle cx="9" cy="6" r="4.5" fill="none" stroke="${C.bad}" stroke-width="1.6" stroke-dasharray="2 2"/>`,"where the reported distances put the liar");add(`<path d="M5 2L13 10M13 2L5 10" stroke="${C.txt}" stroke-width="1.5"/>`,"where the reported distances put the others")}
-  if(opt.links&&M.victims)add(`<path d="M0 6H18" stroke="${C.bad}" stroke-width="2" stroke-dasharray="4 3"/>`,"falsified distance, with the added length");
+  if(opt.links&&M.victims)add(`<path d="M0 6H18" stroke="${C.bad}" stroke-width="2" stroke-dasharray="4 3"/>`,M.multi?"falsified distance":"falsified distance, with the added length");
+  if(opt.ghost)add(`<circle cx="9" cy="6" r="4.5" fill="none" stroke="${C.mut}" stroke-width="1.6" stroke-dasharray="2 2"/>`,"where the drone would be at this moment without the lie");
   if(opt.acc){if(!M.onlyWrong){add(ar(C.good),"accuses the liar");add(`<circle cx="9" cy="6" r="4.5" fill="none" stroke="${C.good}" stroke-width="2"/>`,"drone that has accused the liar")}add(ar(C.org),"accuses an honest drone");if(M.views&&!M.onlyWrong)add(`<path d="M0 6H18" stroke="${C.mut}" stroke-width="3.5"/>`,"thick arrow: a drone's first accusation")}
   if(opt.pair)add(`<path d="M0 6H18" stroke="${C.txt}" stroke-width="2"/>`,`closest pair: orange below ${M.d_s} m, red below ${M.d_min} m`);
   if(opt.rings)add(`<circle cx="9" cy="6" r="5" fill="none" stroke="${C.mut}" stroke-dasharray="2 2"/>`,`overlapping rings: pair closer than ${M.d_s} m`);
@@ -118,7 +120,7 @@ function resize(){const bh=$("bar").offsetHeight,d=devicePixelRatio||1;$("stage"
 function play(o){playing=o;$("play").textContent=o?"❚❚":"▶";if(o&&fi>=L){fi=0;fr=0}}
 function tick(ts){if(playing){const x=fi+fr+Math.min(.1,(ts-last)/1000)*$("speed").value*M.fps;fi=Math.floor(x);fr=x-fi;if(fi>=L){fi=L;fr=0;play(false)}draw()}last=ts;requestAnimationFrame(tick)}
 function seekT(t){let k=0;while(k<L&&T[k]<t-1e-6)k++;fi=k;fr=0;draw()}
-function setView(k){view=k;[...$("views").children].forEach((b,j)=>{b.classList.toggle("on",j===k);b.setAttribute("aria-pressed",j===k)});legend();draw()}
+function setView(k){view=k;if(M.multi)P=DATA.pos[k];[...$("views").children].forEach((b,j)=>{b.classList.toggle("on",j===k);b.setAttribute("aria-pressed",j===k)});legend();draw()}
 $("h1").textContent=M.title;$("sub").textContent=M.sub;$("cap").textContent=DATA.spark.cap;build();
 if(M.views)M.views.forEach((v,k)=>{const b=document.createElement("button");b.textContent=v.name;b.onclick=()=>setView(k);$("views").append(b)});else $("views").remove();
 for(const k of M.layers){const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=opt[k];c.onchange=()=>{opt[k]=c.checked;legend();draw()};l.append(c,LAYERS[k]);$("opts").append(l)}
