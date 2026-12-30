@@ -8,9 +8,9 @@ One compromised drone falsifies its ranges. Every other drone runs the same loca
 an innovation test per link (Layer 1), a robust geometric consistency check (Layer 2), and a
 cross-check of the ranging exchange with a third-party witness (Layer 3).
 
-[![Six drones: one lies about its distances, and the formation breaks](visualizations/1_one_liar_breaks_the_formation.gif)](visualizations)
+[![Six drones: one lies about its distances, and the formation breaks](visualizations/r1_one_liar_breaks_the_formation.gif)](visualizations)
 
-**Four short videos explain the main results: see [`visualizations/`](visualizations).**
+**Four interactive 3-D replays explain the main results: see [`visualizations/`](visualizations).**
 
 ## Quick start
 
@@ -34,7 +34,7 @@ Runs are deterministic for a given seed.
 | `results_sim/stageA/` | per-run results of the sweeps in the paper |
 | `results_sim/crazysim*/`, `results_sim/detector_calibration/` | derived results of the software-in-the-loop flights |
 | `results_sim/fictitious_replays/` | detector replays and position errors of the eight fictitious-point flights |
-| `visualizations/` | four self-explanatory videos of recorded runs, with script and data |
+| `visualizations/` | four self-explanatory interactive 3-D replays of recorded runs, with script and data |
 | `tools/` | tables and calibration |
 
 ## Software-in-the-loop part

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range falsification in drone swarms: visual simulations</title><style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#2a313c;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff}
+body{background:var(--bg);color:var(--text);margin:0;font:14px/1.5 system-ui,"Segoe UI",Arial,sans-serif}main{max-width:1040px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:16px;margin:28px 0 4px}p{color:var(--muted);margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}.card:hover,.card:focus-within{border-color:var(--accent)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--line)}.in{padding:12px 16px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+a{color:var(--text);font-weight:600;text-decoration:none;font-size:15px}.card a::before{content:attr(data-id);color:var(--accent);margin-right:8px}.card a::after{content:"";position:absolute;inset:0}
+.stats{color:var(--muted);font-size:12px;margin-top:auto}.ok{color:#3fb950}.warn{color:#d29922}.bad{color:#f85149}
+</style></head><body><main><h1>Range falsification in drone swarms: visual simulations</h1>
+<p>Interactive 3-D replays of recorded simulation runs. In each one, a drone of the swarm lies. A caption box tells what happens; drag to rotate, wheel to zoom, space to play. The pages work offline.</p>
+<h2>Flights with Crazyflie firmware in CrazySim</h2><p>Every drone runs the Crazyflie firmware in MuJoCo physics. The detector was run afterwards on the recorded radio log, so nobody acts on an accusation.</p><div class="grid">
+<div class="card"><img src="r1_one_liar_breaks_the_formation.jpg" alt=""><div class="in"><a data-id="R1" href="r1_one_liar_breaks_the_formation.html">One drone lies. The formation breaks.</a><div>D2 reports distances that belong to a place where it is not. The others steer by it, and D1 nearly hits D2.</div><div class="stats">N = 6 · 50 s · closest approach <b class=bad>0.18 m</b> · 4 of 5 drones accuse the liar</div></div></div>
+<div class="card"><img src="r2_the_lie_that_fits_the_geometry.jpg" alt=""><div class="in"><a data-id="R2" href="r2_the_lie_that_fits_the_geometry.html">The perfect lie: every distance agrees.</a><div>D2 shifts all its distances so that they fit one false place. The geometry shows nothing wrong.</div><div class="stats">N = 12 · 45 s · lie 1.5 m · <b class=warn>1 of 11</b> drones accuses the liar</div></div></div>
+</div>
+<h2>Accusations in the distance-level simulator</h2><p>Fifteen drones, 250 cycles. Every arrow is an accusation. A switch on each page compares two versions of the same run.</p><div class="grid">
+<div class="card"><img src="r3_who_accuses_whom.jpg" alt=""><div class="in"><a data-id="R3" href="r3_who_accuses_whom.html">Who accuses whom?</a><div>D2 lies to three drones. The reference detector is compared with the same detector without Layer 1.</div><div class="stats">N = 15 · first accusations correct, over 20 runs: 64% with Layer 1, <b class=ok>98%</b> without</div></div></div>
+<div class="card"><img src="r4_one_lying_witness.jpg" alt=""><div class="in"><a data-id="R4" href="r4_one_lying_witness.html">No distance is false. One witness lies.</a><div>A known weakness: when D2 lies as a witness, honest drones accuse each other.</div><div class="stats">N = 15 · false accusations: <b class=ok>0</b> with honest witnesses, <b class=bad>182 of 182</b> with one liar</div></div></div>
+</div>
+<p style="margin-top:28px">Each replay shows a single run and illustrates a result. The conclusions of the paper rest on many runs. All runs are simulated.</p></main></body></html>
