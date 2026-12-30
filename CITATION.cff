@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper."
-title: "Distributed Detection and Conditional Attribution of Range-Falsification Attacks in GNSS-Denied UWB Drone Swarms"
+title: "Who Lied? Detecting and Attributing Range-Falsification Attacks in GNSS-Denied UWB Drone Swarms"
 type: software
 license: MIT
 authors:

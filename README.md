@@ -1,7 +1,6 @@
 # Range falsification in UWB drone swarms: simulator, detector and analysis
 
-Code and results for the paper *Distributed Detection and Conditional Attribution of
-Range-Falsification Attacks in GNSS-Denied UWB Drone Swarms* (Aviram Zilberman and
+Code and results for the paper *Who Lied? Detecting and Attributing Range-Falsification Attacks in GNSS-Denied UWB Drone Swarms* (Aviram Zilberman and
 Nadav Schweitzer, The Jerusalem College of Technology).
 
 One compromised drone falsifies its ranges. Every other drone runs the same local detector:
