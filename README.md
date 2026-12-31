@@ -28,6 +28,7 @@ Runs are deterministic for a given seed.
 | `animate.py` | animation of one run |
 | `review_analysis/` | compiled detector, precision, first accusations, swarm size (has its own README) |
 | `paper_replays/` | threshold sweep, ablation, radio-range and Layer 2 tables, figures (has its own README) |
+| `revision_2026_12/` | 660 new runs and the main tables of the revised paper: proposed rule, new seeds, larger NLOS errors, attacker position, warning test (has its own README) |
 | `crazysim/` | attack plugin, campaign settings and scoring for the software-in-the-loop flights |
 | `consequence_model/` | pure-Python model of the physical consequences |
 | `results_sim/stageA/` | per-run results of the sweeps in the paper |

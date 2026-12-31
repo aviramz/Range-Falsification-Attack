@@ -22,3 +22,7 @@ venv/
 
 # review_analysis flight recordings (large, regeneratable)
 review_analysis/rec/
+
+# recordings of revision_2026_12 (large, regeneratable)
+revision_2026_12/rec_base/
+revision_2026_12/rec_new/

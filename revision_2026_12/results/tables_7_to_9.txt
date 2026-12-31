@@ -1,0 +1,31 @@
+Table 7: attacker / honest / undecided
+proposed rule            | staircase: 120/3/49, victims 46/46, latency 131.5 | smart ramp: 85/0/4, victims 46/46, latency 145.0 | no attack: 1
+without Layer 2          | staircase: 46/1/0, victims 46/46, latency 11.0 | smart ramp: 46/1/0, victims 46/46, latency 129.5 | no attack: 1
+without two-party        | staircase: 120/3/49, victims 46/46, latency 131.5 | smart ramp: 85/0/4, victims 46/46, latency 145.0 | no attack: 0
+without witness          | staircase: 120/3/49, victims 46/46, latency 131.5 | smart ramp: 56/0/4, victims 17/46, latency 174.5 | no attack: 1
+without Layer 3          | staircase: 118/3/49, victims 44/46, latency 135.0 | smart ramp: 56/0/4, victims 17/46, latency 174.5 | no attack: 0
+plus Layer 1 alarms      | staircase: 106/56/17, victims 46/46, latency 106.0 | smart ramp: 86/30/1, victims 44/46, latency 139.5 | no attack: 8
+full score               | staircase: 112/63/6, victims 46/46, latency 101.0 | smart ramp: 88/38/1, victims 44/46, latency 135.5 | no attack: 9
+
+Table 8
+threshold 0.5            | staircase: 119/1/63, victims 46/46, latency 31.0 | smart ramp: 124/5/54, victims 46/46, latency 82.5 | no attack: 1
+threshold 1              | staircase: 122/1/60, victims 46/46, latency 52.0 | smart ramp: 124/4/49, victims 46/46, latency 108.0 | no attack: 1
+threshold 2              | staircase: 121/4/54, victims 46/46, latency 92.0 | smart ramp: 115/1/27, victims 46/46, latency 132.0 | no attack: 1
+threshold 3              | staircase: 120/3/49, victims 46/46, latency 131.5 | smart ramp: 85/0/4, victims 46/46, latency 145.0 | no attack: 1
+threshold 4              | staircase: 117/1/40, victims 46/46, latency 170.0 | smart ramp: 46/1/0, victims 46/46, latency 129.5 | no attack: 1
+threshold 5              | staircase: 46/1/0, victims 46/46, latency 11.0 | smart ramp: 46/1/0, victims 46/46, latency 130.5 | no attack: 1
+
+Evidence half-life of 50 cycles
+threshold 3              | staircase: 46/1/0, victims 46/46, latency 11.0 | smart ramp: 46/1/0, victims 46/46, latency 128.5 | no attack: 1
+threshold 1              | staircase: 120/3/53, victims 46/46, latency 69.5 | smart ramp: 115/1/30, victims 46/46, latency 121.0 | no attack: 1
+
+Table 9
+no attack              lagged: attacked 0/0, median latency --, honest 0.0% | Layer 1: attacked 0/0, honest 50.5%
+no attack, new seeds   lagged: attacked 0/0, median latency --, honest 0.0% | Layer 1: attacked 0/0, honest 52.5%
+NLOS 0.3-1 m           lagged: attacked 0/0, median latency --, honest 6.6% | Layer 1: attacked 0/0, honest 88.9%
+staircase              lagged: attacked 46/46, median latency 11.0, honest 0.0% | Layer 1: attacked 46/46, honest 50.8%
+smart ramp             lagged: attacked 46/46, median latency 15.0, honest 0.0% | Layer 1: attacked 20/46, honest 50.8%
+smart ramp, new seeds  lagged: attacked 41/41, median latency 15.0, honest 0.0% | Layer 1: attacked 17/41, honest 52.7%
+common bias            lagged: attacked 200/200, median latency 15.0, honest 0.0% | Layer 1: attacked 86/200, honest 50.7%
+smart, 0.25 m          lagged: attacked 46/46, median latency 15.0, honest 0.0% | Layer 1: attacked 42/46, honest 50.8%
+smart, 0.1 m           lagged: attacked 10/46, median latency 33.0, honest 0.0% | Layer 1: attacked 22/46, honest 50.8%

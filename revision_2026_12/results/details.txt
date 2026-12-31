@@ -1,0 +1,10 @@
+largest standard deviation of a true distance over a run: 0.021 m
+hearing range 6 m: 1.5 drones heard, largest 3; exchanges with a potential witness 0%
+hearing range 9 m: 4.0 drones heard, largest 7; exchanges with a potential witness 100%
+hearing range 12 m: 6.9 drones heard, largest 11; exchanges with a potential witness 100%
+hearing range 18 m: 11.6 drones heard, largest 14; exchanges with a potential witness 100%
+hearing range 25 m: 14.0 drones heard, largest 14; exchanges with a potential witness 100%
+fictitious point, 25 m: 28 drones do not name the attacker, own bias median 0.31 m, max 0.86 m; others median 2.17 m
+largest Layer 2 score of the attacker: 0.046 m^2; of any drone before onset: 0.063 m^2
+CUSUM, shift of 0.5 standard deviations: alarm within 190 updates in 5%
+CUSUM, shift of 1.0 standard deviations: alarm within 190 updates in 70%

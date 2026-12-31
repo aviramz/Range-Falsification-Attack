@@ -1,0 +1,69 @@
+Table 11: N, attacker and equation, Layer 1 terms | named | first per run | in time for 0.5, 1, 1.4 m | median delay at 1 m | false accusations
+6 naive      full     | 24/25 | [0.4, 0.2, 0.3, 0.3, 0.3] | [10, 12, 14] | 0.8 | 4
+6 naive      proposed | 22/25 | [0.4, 0.2, 0.3, 0.3, 0.3] | [10, 11, 13] | 0.8 | 0
+6 smartDb_eq1 full     | 23/25 | [6.1, 5.9, 6.3, 5.8, 6.6] | [3, 7, 11] | 6.6 | 4
+6 smartDb_eq1 proposed | 21/25 | [6.1, 5.9, 6.3, 5.8, 6.6] | [3, 6, 10] | 6.6 | 0
+6 smartDb_eq2 full     | 20/25 | [15.5, 14.6, 6.4, 20.6, 12.9] | [0, 2, 4] | 7.8 | 4
+6 smartDb_eq2 proposed | 17/25 | [15.5, 14.6, 20.5, 20.6, 12.9] | [0, 1, 3] | 8.2 | 0
+6 both_eq1   full     | 24/25 | [15.5, 14.6, 6.4, 9.3, 12.9] | [0, 3, 9] | 7.1 | 4
+6 both_eq1   proposed | 20/25 | [15.5, 14.6, 14.0, 13.2, 12.9] | [0, 1, 8] | 6.8 | 0
+6 both_eq2   full     | 20/25 | [15.5, 14.6, 6.4, 20.6, 12.9] | [0, 2, 4] | 7.8 | 4
+6 both_eq2   proposed | 17/25 | [15.5, 14.6, 20.5, 20.6, 12.9] | [0, 1, 3] | 8.2 | 0
+12 naive      full     | 16/33 | [0.4, 0.3, 0.3] | [15, 15, 15] | 0.0 | 2
+12 naive      proposed | 16/33 | [0.4, 0.3, 0.3] | [15, 15, 15] | 0.0 | 0
+12 both_eq1   full     | 16/33 | [16.3, 16.1, 15.7] | [0, 0, 12] | 4.6 | 2
+12 both_eq1   proposed | 16/33 | [16.3, 16.1, 15.7] | [0, 0, 12] | 4.6 | 0
+12 both_eq2   full     | 4/33 | [20.1, 19.9, 24.9] | [0, 0, 0] | 9.1 | 2
+12 both_eq2   proposed | 4/33 | [20.1, 19.9, 24.9] | [0, 0, 0] | 9.1 | 0
+
+Closed-loop model: label, broken / runs, time to break after onset (min, median, max)
+
+Table S12: run, break (s), largest shape error (m), smallest separation (m)
+n6_delay_stair_seed1 7.76 20.14 0.192
+n6_delay_stair_seed2 7.62 186.84 0.545
+n6_delay_stair_seed3 10.78 20.36 1.19
+n6_delay_stair_seed4 12.98 108.01 0.131
+n6_delay_stair_seed5 11.2 56.39 1.858
+n6_fict_ramp_seed1 None 0.85 0.76
+n6_fict_ramp_seed2 28.08 2.57 0.712
+n6_fict_ramp_seed3 21.0 3.01 0.74
+n6_fict_ramp_seed4 None 0.63 1.43
+n6_fict_ramp_seed5 27.48 1.13 0.154
+n6_final_stair_seed1 8.18 1.24 1.429
+n6_final_stair_seed2 6.62 253.73 1.825
+n6_final_stair_seed3 6.32 218.77 1.57
+n6_final_stair_seed4 21.12 72.25 1.565
+n6_final_stair_seed5 7.5 32.97 1.422
+n6_none_seed1 None 0.07 2.863
+n6_none_seed2 None 0.09 2.833
+n6_none_seed3 None 0.09 2.839
+n6_none_seed4 None 0.08 2.84
+n6_none_seed5 None 0.13 2.89
+n6_report_ramp_seed1 None 0.29 2.419
+n6_report_ramp_seed2 None 0.38 2.359
+n6_report_ramp_seed3 None 0.42 1.873
+n6_report_ramp_seed4 None 0.28 2.458
+n6_report_ramp_seed5 None 0.35 2.155
+n6_report_stair_seed1 7.94 111.71 0.589
+n6_report_stair_seed2 28.96 3.05 2.28
+n6_report_stair_seed3 None 0.46 2.199
+n6_report_stair_seed4 None 0.46 1.961
+n6_report_stair_seed5 None 0.39 2.16
+n12_delay_stair_seed1 None 0.44 1.914
+n12_delay_stair_seed2 None 0.44 1.908
+n12_delay_stair_seed3 None 0.45 1.882
+n12_fict_ramp_seed1 None 0.27 2.165
+n12_fict_ramp_seed2 None 0.31 2.062
+n12_fict_ramp_seed3 None 0.29 2.144
+n12_final_stair_seed1 5.92 70.26 0.617
+n12_final_stair_seed2 None 0.59 1.707
+n12_final_stair_seed3 None 0.47 1.791
+n12_none_seed1 None 0.08 2.846
+n12_none_seed2 None 0.09 2.842
+n12_none_seed3 None 0.09 2.875
+n12_report_ramp_seed1 None 0.53 2.489
+n12_report_ramp_seed2 None 0.19 2.54
+n12_report_ramp_seed3 None 1.0 1.332
+n12_report_stair_seed1 None 0.57 2.448
+n12_report_stair_seed2 None 0.19 2.594
+n12_report_stair_seed3 None 0.29 2.656
